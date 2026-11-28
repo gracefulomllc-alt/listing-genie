@@ -298,6 +298,8 @@
     <input type="text" id="cityInput" placeholder="e.g. Loveland, CO">
     <div style="height:14px"></div>
     <button class="big" id="saveKey">Save</button>
+    <button class="big ghost" id="testBtn" style="margin-top:10px">🔌 Test connection</button>
+    <p class="small hidden" id="testOut" style="text-align:center;margin:8px 0 0"></p>
     <button class="big ghost hidden" id="closeSetup" style="margin-top:10px">Close</button>
     <p class="small hidden" id="modelInfo" style="text-align:center"></p>
   </div>
@@ -374,7 +376,7 @@
     for(const f of [...files]){
       if(photos.length>=6){toast('6 photos max');break}
       try{
-        photos.push({full:await shrink(f,1280,.85), thumb:await shrink(f,220,.7), file:f});
+        photos.push({full:await shrink(f,1024,.8), thumb:await shrink(f,220,.7), file:f});
       }catch(e){toast(e.message)}
     }
     $('camInput').value=''; $('libInput').value='';
@@ -424,40 +426,89 @@
     return [...new Set(list.filter(Boolean))].slice(0,3);
   }
 
-  // speed: turn the AI's "thinking" down where the model supports it
+  // speed: keep the AI's "thinking" short; includeThoughts streams progress so we know it's alive
   function genConfig(m, extra){
-    const c={temperature:0.3,...extra};
-    if(/gemini-2\.5/.test(m)) c.thinkingConfig={thinkingBudget:0};
-    else if(/gemini-[3-9]/.test(m)) c.thinkingConfig={thinkingLevel:'low'};
+    const c={temperature:0.3,...extra, thinkingConfig:{includeThoughts:true}};
+    if(/gemini-2\.5/.test(m)) c.thinkingConfig.thinkingBudget=0;
+    else if(/gemini-[3-9]/.test(m)) c.thinkingConfig.thinkingLevel='low';
     return c;
   }
 
-  // one request with fallbacks across models; returns the raw candidate
+  // streaming request: only gives up if NOTHING arrives for a while
+  async function streamCall(url, body, onProgress){
+    const ctl=new AbortController(); cancelCtl=ctl;
+    const T = window.LG_TIMEOUT||45000;
+    let idle; const arm=ms=>{clearTimeout(idle); idle=setTimeout(()=>ctl.abort('timeout'),ms)};
+    const hard=setTimeout(()=>ctl.abort('timeout'), T*3);
+    arm(T);
+    let stage='upload';
+    try{
+      const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctl.signal});
+      if(!r.ok) return {r};
+      stage='wait'; onProgress('thinking');
+      const reader=r.body.getReader(), dec=new TextDecoder();
+      let buf='', text='', gm=null, block=null;
+      for(;;){
+        const {done,value}=await reader.read(); if(done) break;
+        arm(T); buf+=dec.decode(value,{stream:true});
+        let i;
+        while((i=buf.indexOf('\n'))>=0){
+          const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+          if(!line.startsWith('data:')) continue;
+          let j; try{ j=JSON.parse(line.slice(5)); }catch(_){ continue; }
+          if(j.promptFeedback?.blockReason) block=j.promptFeedback.blockReason;
+          const c=j.candidates?.[0]; if(!c) continue;
+          if(c.groundingMetadata) gm=c.groundingMetadata;
+          for(const p of c.content?.parts||[]){
+            if(p.thought) onProgress('thinking');
+            else if(p.text){ text+=p.text; stage='write'; onProgress('writing'); }
+          }
+        }
+      }
+      return {ok:true,text,gm,block};
+    }catch(e){
+      if(ctl.signal.reason==='cancel') throw new Error('Cancelled.');
+      if(ctl.signal.aborted) throw new Error('TIMEOUT:'+stage);
+      throw new Error('No internet connection? Check your signal and try again.');
+    }finally{ clearTimeout(idle); clearTimeout(hard); }
+  }
+
   async function askGemini(parts, extra, tools){
     const key = LS.get('lg_key','');
     if(!key){openSetup(true);throw new Error('Add your free key first (tap ⚙️).')}
+    setStatus('Connecting…');
     const models = await pickModels(key);
-    let lastErr='';
+    const kb = Math.round(JSON.stringify(parts).length/1024);
+    let lastErr='', timeouts=0;
     for(const m of models){
       for(const withCfg of [true,false]){
         const body={contents:[{role:'user',parts}],generationConfig: withCfg?genConfig(m,extra):{temperature:0.3,...extra}};
         if(tools) body.tools=tools;
-        setStatus('Asking '+m+'…');
-        let r;
-        try{ r = await fetchT(API+'models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }
-        catch(e){ if(e.message==='TIMEOUT'){lastErr='The AI took too long to answer. Try again, or use fewer photos.'; break;} throw e; }
-        if(r.ok){
-          const j = await r.json();
-          const c = j.candidates?.[0];
-          const txt = (c?.content?.parts||[]).map(p=>p.text||'').join('');
-          if(!txt){ lastErr = j.promptFeedback?.blockReason ? 'The AI wouldn\'t look at that photo. Try a different one.' : 'The AI gave a blank answer. Try a clearer photo.'; break; }
-          LS.set('lg_model',m);
-          return {txt, cand:c};
+        setStatus(`Sending ${kb} KB to ${m}…`);
+        let res;
+        try{
+          res = await streamCall(API+'models/'+m+':streamGenerateContent?alt=sse&key='+encodeURIComponent(key), JSON.stringify(body),
+            st=>setStatus(st==='thinking'?`${m} is thinking…`:`${m} is writing…`));
+        }catch(e){
+          if(e.message.startsWith('TIMEOUT')){
+            const st=e.message.split(':')[1];
+            lastErr = st==='upload' ? `Google's AI didn't respond (sent ${kb} KB). Check your signal or Wi-Fi, then tap ⚙️ → Test connection.`
+                    : 'The AI took too long to answer. Try again in a minute.';
+            timeouts++; if(timeouts>=2) throw new Error(lastErr);
+            break;
+          }
+          throw e;
         }
+        if(res.ok){
+          if(!res.text){ lastErr = res.block ? 'The AI wouldn\'t look at that photo. Try a different one.' : 'The AI gave a blank answer. Try a clearer photo.'; break; }
+          LS.set('lg_model',m);
+          return {txt:res.text, cand:{groundingMetadata:res.gm}};
+        }
+        const r=res.r;
         const e = await r.json().catch(()=>({}));
         const msg = e.error?.message||('Error '+r.status);
         if(/API key/i.test(msg)) throw new Error('Your key didn\'t work. Tap ⚙️ and paste it again.');
-        if(withCfg && r.status===400 && /thinking/i.test(msg)) continue;   // retry same model without thinking setting
+        if(withCfg && r.status===400 && /thinking|thought/i.test(msg)) continue;
         if(LS.get('lg_model')===m) LS.set('lg_model',null);
         lastErr = r.status===429 ? 'Free limit reached for now. Wait a minute and try again.' : msg;
         break;
@@ -494,7 +545,7 @@ Return ONLY JSON with these keys:
   }
 
   async function callGemini(){
-    const parts = [{text:buildPrompt()}, ...photos.map(p=>({inline_data:{mime_type:'image/jpeg',data:p.full.split(',')[1]}}))];
+    const parts = [{text:buildPrompt()}, ...photos.slice(0,4).map(p=>({inline_data:{mime_type:'image/jpeg',data:p.full.split(',')[1]}}))];
     const {txt} = await askGemini(parts,{responseMimeType:'application/json'});
     const m = txt.match(/\{[\s\S]*\}/);
     if(!m) throw new Error('The AI answer came back garbled. Tap the button to try again.');
@@ -505,7 +556,17 @@ Return ONLY JSON with these keys:
 
   /* ---------- run ---------- */
   const msgs = ['Looking at your item…','Figuring out what it is…','Checking what it\'s worth…','Writing your listing…'];
-  function setStatus(t){ const el=$('loadStatus'); if(el) el.textContent=t; }
+  function setStatus(t){ const el=$('loadStatus'); if(el) el.textContent=t; const o=$('testOut'); if(testing&&o) o.textContent=t; }
+  let testing=false;
+  $('testBtn').onclick = async ()=>{
+    const k=$('keyInput').value.trim(); if(k){ if(k!==LS.get('lg_key','')) LS.set('lg_model',null); LS.set('lg_key',k); }
+    const o=$('testOut'); o.classList.remove('hidden'); testing=true; $('testBtn').disabled=true;
+    const t0=Date.now();
+    try{ const {txt}=await askGemini([{text:'Reply with just the word OK.'}],{});
+      o.innerHTML=`✅ Working! ${LS.get('lg_model','')} answered in ${((Date.now()-t0)/1000).toFixed(1)}s`;
+    }catch(e){ o.innerHTML=`❌ ${esc(e.message)} (${((Date.now()-t0)/1000).toFixed(0)}s)`; }
+    finally{ testing=false; $('testBtn').disabled=false; }
+  };
   $('cancelBtn').onclick = ()=>{ if(cancelCtl) cancelCtl.abort('cancel'); };
   $('goBtn').onclick = async ()=>{
     if(!photos.length) return;
@@ -515,7 +576,7 @@ Return ONLY JSON with these keys:
     let i=0; $('loadMsg').textContent=msgs[0];
     const t0=Date.now(); $('loadTime').textContent='This usually takes 10–20 seconds.';
     const iv=setInterval(()=>{i=Math.min(i+1,msgs.length-1);$('loadMsg').textContent=msgs[i];
-      const sec=Math.round((Date.now()-t0)/1000); if(sec>20) $('loadTime').textContent=`Still working… ${sec}s (gives up at 40s and tries another way)`;},2600);
+      const sec=Math.round((Date.now()-t0)/1000); if(sec>20) $('loadTime').textContent=`Still working… ${sec}s (still going while the AI is working)`;},2600);
     try{
       result = await callGemini();
       showResult(true);
