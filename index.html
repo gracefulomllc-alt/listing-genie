@@ -139,7 +139,9 @@
     <div class="card loading hidden" id="loading">
       <div class="spin">🧞</div>
       <p style="font-weight:700;margin:10px 0 2px" id="loadMsg">Looking at your item…</p>
-      <p class="small" style="margin:0">This takes about 10 seconds.</p>
+      <p class="small" style="margin:0" id="loadTime">This usually takes 10–20 seconds.</p>
+      <p class="small" style="margin:4px 0 0;opacity:.7" id="loadStatus"></p>
+      <button class="big ghost" id="cancelBtn" style="margin-top:14px">Cancel</button>
     </div>
 
     <div id="errBox" class="err hidden"></div>
@@ -391,29 +393,77 @@
 
   /* ---------- Gemini ---------- */
   const API = 'https://generativelanguage.googleapis.com/v1beta/';
+  // fetch with a time limit so the app never spins forever
+  let cancelCtl=null;
+  async function fetchT(url, opts={}, ms=(window.LG_TIMEOUT||40000)){
+    const ctl=new AbortController(); cancelCtl=ctl;
+    const t=setTimeout(()=>ctl.abort('timeout'),ms);
+    try{ return await fetch(url,{...opts,signal:ctl.signal}); }
+    catch(e){
+      if(ctl.signal.reason==='cancel') throw new Error('Cancelled.');
+      if(ctl.signal.aborted) throw new Error('TIMEOUT');
+      throw new Error('No internet connection? Check your signal and try again.');
+    }
+    finally{ clearTimeout(t); }
+  }
+
   async function pickModels(key){
-    const saved = LS.get('lg_model',null);
-    const list = [];
-    if(saved) list.push(saved);
+    const list = [LS.get('lg_model',null),'gemini-flash-latest','gemini-2.5-flash'];
     try{
-      const r = await fetch(API+'models?pageSize=200&key='+encodeURIComponent(key));
+      const r = await fetchT(API+'models?pageSize=200&key='+encodeURIComponent(key),{},10000);
+      if(r.status===400||r.status===403) throw new Error('KEY');
       if(r.ok){
         const j = await r.json();
-        const ok = (j.models||[]).filter(m=>{
-          const n=m.name.replace('models/','');
-          return (m.supportedGenerationMethods||[]).includes('generateContent')
-            && /^gemini-[\d.]+-flash/.test(n)
-            && !/(lite|image|tts|audio|live|thinking|exp|embed|8b|robotics|computer)/.test(n);
-        }).map(m=>m.name.replace('models/',''));
+        const ok = (j.models||[]).map(m=>({n:m.name.replace('models/',''),g:m.supportedGenerationMethods||[]}))
+          .filter(m=>m.g.includes('generateContent') && /^gemini-[\d.]+-flash$/.test(m.n)).map(m=>m.n);  // stable flash only
         const ver = n=>parseFloat((n.match(/gemini-([\d.]+)/)||[0,0])[1]);
-        ok.sort((a,b)=> (ver(b)-ver(a)) || ((/preview/.test(a))-(/preview/.test(b))) || (a.length-b.length));
+        ok.sort((a,b)=>ver(b)-ver(a));
         list.push(...ok);
-      } else if(r.status===400||r.status===403){
-        throw new Error('KEY');
       }
-    }catch(e){ if(e.message==='KEY') throw e; }
-    list.push('gemini-flash-latest','gemini-2.5-flash');
-    return [...new Set(list)];
+    }catch(e){ if(e.message==='KEY') throw new Error('Your key didn\'t work. Tap ⚙️ and paste it again.'); if(e.message==='Cancelled.') throw e; }
+    return [...new Set(list.filter(Boolean))].slice(0,3);
+  }
+
+  // speed: turn the AI's "thinking" down where the model supports it
+  function genConfig(m, extra){
+    const c={temperature:0.3,...extra};
+    if(/gemini-2\.5/.test(m)) c.thinkingConfig={thinkingBudget:0};
+    else if(/gemini-[3-9]/.test(m)) c.thinkingConfig={thinkingLevel:'low'};
+    return c;
+  }
+
+  // one request with fallbacks across models; returns the raw candidate
+  async function askGemini(parts, extra, tools){
+    const key = LS.get('lg_key','');
+    if(!key){openSetup(true);throw new Error('Add your free key first (tap ⚙️).')}
+    const models = await pickModels(key);
+    let lastErr='';
+    for(const m of models){
+      for(const withCfg of [true,false]){
+        const body={contents:[{role:'user',parts}],generationConfig: withCfg?genConfig(m,extra):{temperature:0.3,...extra}};
+        if(tools) body.tools=tools;
+        setStatus('Asking '+m+'…');
+        let r;
+        try{ r = await fetchT(API+'models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); }
+        catch(e){ if(e.message==='TIMEOUT'){lastErr='The AI took too long to answer. Try again, or use fewer photos.'; break;} throw e; }
+        if(r.ok){
+          const j = await r.json();
+          const c = j.candidates?.[0];
+          const txt = (c?.content?.parts||[]).map(p=>p.text||'').join('');
+          if(!txt){ lastErr = j.promptFeedback?.blockReason ? 'The AI wouldn\'t look at that photo. Try a different one.' : 'The AI gave a blank answer. Try a clearer photo.'; break; }
+          LS.set('lg_model',m);
+          return {txt, cand:c};
+        }
+        const e = await r.json().catch(()=>({}));
+        const msg = e.error?.message||('Error '+r.status);
+        if(/API key/i.test(msg)) throw new Error('Your key didn\'t work. Tap ⚙️ and paste it again.');
+        if(withCfg && r.status===400 && /thinking/i.test(msg)) continue;   // retry same model without thinking setting
+        if(LS.get('lg_model')===m) LS.set('lg_model',null);
+        lastErr = r.status===429 ? 'Free limit reached for now. Wait a minute and try again.' : msg;
+        break;
+      }
+    }
+    throw new Error(lastErr||'Something went wrong. Try again.');
   }
 
   function buildPrompt(){
@@ -444,40 +494,28 @@ Return ONLY JSON with these keys:
   }
 
   async function callGemini(){
-    const key = LS.get('lg_key','');
-    if(!key){openSetup(true);throw new Error('Add your free key first.')}
-    const models = await pickModels(key);
     const parts = [{text:buildPrompt()}, ...photos.map(p=>({inline_data:{mime_type:'image/jpeg',data:p.full.split(',')[1]}}))];
-    const body = JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0.3,responseMimeType:'application/json'}});
-    let lastErr='';
-    for(const m of models){
-      const r = await fetch(API+'models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body});
-      if(r.ok){
-        const j = await r.json();
-        const txt = (j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
-        if(!txt) {lastErr='The AI did not answer. Try a clearer photo.'; continue;}
-        LS.set('lg_model',m);
-        return JSON.parse(txt.replace(/^```(json)?|```$/g,'').trim());
-      }
-      const e = await r.json().catch(()=>({}));
-      const msg = e.error?.message||('Error '+r.status);
-      if(r.status===400 && /API key/i.test(msg)) throw new Error('Your key didn\'t work. Tap ⚙️ and paste it again.');
-      if(r.status===429) {lastErr='Too many tries right now (free limit). Wait a minute and try again.'; continue;}
-      if(r.status===404 || /not found|not supported/i.test(msg)) {if(LS.get('lg_model')===m) LS.set('lg_model',null); lastErr=msg; continue;}
-      lastErr = msg;
-    }
-    throw new Error(lastErr||'Something went wrong. Try again.');
+    const {txt} = await askGemini(parts,{responseMimeType:'application/json'});
+    const m = txt.match(/\{[\s\S]*\}/);
+    if(!m) throw new Error('The AI answer came back garbled. Tap the button to try again.');
+    const r = JSON.parse(m[0]);
+    if(!r.price_fair && !r.fb_description) throw new Error('The AI couldn\'t tell what this is. Try a clearer photo or add a note.');
+    return r;
   }
 
   /* ---------- run ---------- */
   const msgs = ['Looking at your item…','Figuring out what it is…','Checking what it\'s worth…','Writing your listing…'];
+  function setStatus(t){ const el=$('loadStatus'); if(el) el.textContent=t; }
+  $('cancelBtn').onclick = ()=>{ if(cancelCtl) cancelCtl.abort('cancel'); };
   $('goBtn').onclick = async ()=>{
     if(!photos.length) return;
     $('errBox').classList.add('hidden');
     $('step2').classList.add('hidden'); $('step3').classList.add('hidden'); $('stockCard').classList.add('hidden');
     $('loading').classList.remove('hidden'); $('goBtn').disabled=true;
     let i=0; $('loadMsg').textContent=msgs[0];
-    const iv=setInterval(()=>{i=Math.min(i+1,msgs.length-1);$('loadMsg').textContent=msgs[i]},2600);
+    const t0=Date.now(); $('loadTime').textContent='This usually takes 10–20 seconds.';
+    const iv=setInterval(()=>{i=Math.min(i+1,msgs.length-1);$('loadMsg').textContent=msgs[i];
+      const sec=Math.round((Date.now()-t0)/1000); if(sec>20) $('loadTime').textContent=`Still working… ${sec}s (gives up at 40s and tries another way)`;},2600);
     try{
       result = await callGemini();
       showResult(true);
@@ -526,25 +564,12 @@ Return ONLY JSON with these keys:
 
   /* ---------- store (retail) price + photos, using Google Search ---------- */
   async function callSearch(prompt){
-    const key = LS.get('lg_key','');
-    const models = await pickModels(key);
-    const body = JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:0.2}});
-    let lastErr='';
-    for(const m of models){
-      const r = await fetch(API+'models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body});
-      if(r.ok){
-        const j = await r.json(); const c = j.candidates?.[0]||{};
-        const txt = (c.content?.parts||[]).map(p=>p.text||'').join('');
-        const mt = txt.match(/\{[\s\S]*\}/);
-        if(!mt){lastErr='Could not find store prices for this one.';continue}
-        const data = JSON.parse(mt[0]);
-        data.sources = (c.groundingMetadata?.groundingChunks||[]).map(g=>g.web).filter(Boolean).slice(0,5);
-        return data;
-      }
-      const e = await r.json().catch(()=>({}));
-      lastErr = r.status===429 ? 'Free search limit hit. Try again in a minute.' : (e.error?.message||'Error '+r.status);
-    }
-    throw new Error(lastErr);
+    const {txt,cand} = await askGemini([{text:prompt}],{temperature:0.2},[{google_search:{}}]);
+    const mt = txt.match(/\{[\s\S]*\}/);
+    if(!mt) throw new Error('Could not find store prices for this one.');
+    const data = JSON.parse(mt[0]);
+    data.sources = (cand.groundingMetadata?.groundingChunks||[]).map(g=>g.web).filter(Boolean).slice(0,5);
+    return data;
   }
 
   $('retailBtn').onclick = async ()=>{
