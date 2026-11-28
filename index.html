@@ -127,6 +127,9 @@
         </div>
         <label class="lbl">Anything else? (optional)</label>
         <input type="text" id="notes" placeholder="e.g. comes with charger, small scratch on side">
+        <label class="lbl">What did you pay for it? (for your profit tracker)</label>
+        <div class="row" style="align-items:center"><span style="flex:0 0 auto;font-weight:700">$</span>
+          <input type="number" id="paidInput" inputmode="decimal" placeholder="0 (free)"></div>
         <div style="height:14px"></div>
         <button class="big" id="goBtn">✨ Make my listing</button>
       </div>
@@ -229,11 +232,49 @@
     </div>
     <div class="card" id="histList"></div>
   </section>
+
+  <!-- ============ PROFIT SCREEN ============ -->
+  <section id="profitView" class="hidden">
+    <div class="chips" id="rangeChips" style="margin:0 0 12px">
+      <button class="chip on" data-r="all">All time</button>
+      <button class="chip" data-r="year">This year</button>
+      <button class="chip" data-r="month">This month</button>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="small" style="font-weight:700">PROFIT</div>
+      <div id="pProfit" style="font-size:46px;font-weight:800;letter-spacing:-1px">$0</div>
+      <div class="small" id="pMargin">Average margin: –</div>
+    </div>
+    <div class="stats">
+      <div><b id="pSpent">$0</b><small>PAID</small></div>
+      <div><b id="pMade">$0</b><small>SOLD FOR</small></div>
+      <div><b id="pCount">0</b><small>FLIPS</small></div>
+    </div>
+    <div class="warn hidden" id="pMissing" style="margin:-4px 0 14px"></div>
+    <div class="card">
+      <div class="step" style="margin-bottom:6px">🏆 Best flips</div>
+      <div id="pBest"></div>
+      <div class="step" style="margin:16px 0 6px">😬 Worst flips</div>
+      <div id="pWorst"></div>
+    </div>
+    <div class="card">
+      <div class="step" style="margin-bottom:6px">📦 Still for sale</div>
+      <div class="stats" style="margin:6px 0 0">
+        <div style="box-shadow:none;background:#faf9ff"><b id="iCount">0</b><small>ITEMS</small></div>
+        <div style="box-shadow:none;background:#faf9ff"><b id="iCost">$0</b><small>MONEY IN</small></div>
+        <div style="box-shadow:none;background:#faf9ff"><b id="iAsk">$0</b><small>ASKING</small></div>
+      </div>
+      <p class="small" id="iPotential" style="margin:10px 0 0;text-align:center"></p>
+    </div>
+    <button class="big" id="quickAddBtn">➕ Quick add an item</button>
+    <p class="hint">For things you bought or sold without making a listing here.</p>
+  </section>
 </div>
 
 <nav>
   <button class="on" data-v="sell"><span>📷</span>Sell</button>
   <button data-v="hist"><span>📋</span>My Items</button>
+  <button data-v="profit"><span>💰</span>Profit</button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -560,7 +601,7 @@ Reply with ONLY JSON:
 
   const ebLen = ()=>{$('ebLen').textContent=`(${$('ebTitle').value.length}/80)`};
   $('ebTitle').oninput = ebLen;
-  ['fbTitle','fbDesc','ebTitle','ebDesc','ebSpecs'].forEach(id=>$(id).addEventListener('change',updateHistory));
+  ['fbTitle','fbDesc','ebTitle','ebDesc','ebSpecs','paidInput'].forEach(id=>$(id).addEventListener('change',updateHistory));
 
   /* ---------- site tabs ---------- */
   $('siteTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{
@@ -613,7 +654,7 @@ Reply with ONLY JSON:
   };
 
   $('newBtn').onclick = ()=>{
-    photos=[];result=null;current=null;drawThumbs();$('notes').value='';$('customPrice').value='';
+    photos=[];result=null;current=null;drawThumbs();$('notes').value='';$('customPrice').value='';$('paidInput').value='';
     $('step2').classList.add('hidden');$('step3').classList.add('hidden');$('errBox').classList.add('hidden');$('stockCard').classList.add('hidden');
     window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -624,7 +665,8 @@ Reply with ONLY JSON:
     while(!LS.set('lg_hist',h) && h.length>1) h.pop();   // drop oldest if storage full
   }
   function snapshot(){
-    return {title:$('fbTitle').value, price:chosenPrice, fbTitle:$('fbTitle').value, fbDesc:$('fbDesc').value,
+    const pv = $('paidInput').value.trim();
+    return {title:$('fbTitle').value, price:chosenPrice, cost: pv===''?null:(+pv||0), fbTitle:$('fbTitle').value, fbDesc:$('fbDesc').value,
       ebTitle:$('ebTitle').value, ebDesc:$('ebDesc').value, ebSpecs:$('ebSpecs').value};
   }
   function saveToHistory(){
@@ -654,10 +696,10 @@ Reply with ONLY JSON:
     if(!h.length){$('histList').innerHTML='<p class="small" style="text-align:center;margin:20px 0">Nothing yet. Tap <b>Sell</b> to make your first listing!</p>';return}
     $('histList').innerHTML = h.map(x=>`
       <div class="hist" data-id="${x.id}">
-        <img src="${x.thumb}" alt="">
+        ${x.thumb?`<img src="${x.thumb}" alt="">`:'<div style="width:62px;height:62px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:28px;flex:none">📦</div>'}
         <div class="info">
           <div class="t">${esc(x.title||'Item')}</div>
-          <div class="s">${x.status==='sold'?'Sold for '+money(x.soldFor):'Asking '+money(x.price)} · ${new Date(x.date).toLocaleDateString()}</div>
+          <div class="s">${x.status==='sold'?'Sold for '+money(x.soldFor)+(profitOf(x)?' · <b style="color:'+(profitOf(x).profit>=0?'var(--good)':'#b0182b')+'">'+signed(profitOf(x).profit)+' profit</b>':''):'Asking '+money(x.price)} · ${new Date(x.date).toLocaleDateString()}</div>
           <div style="margin-top:4px">${x.status==='sold'?'<span class="badge sold">SOLD</span>':'<span class="badge open">FOR SALE</span>'}
           ${x.posted.map(p=>`<span class="small"> · ${p==='fb'?'FB':'eBay'}</span>`).join('')}</div>
         </div>
@@ -669,43 +711,137 @@ Reply with ONLY JSON:
 
   function openItem(id){
     const it = hist().find(x=>x.id===id); if(!it) return;
+    const pr = profitOf(it);
     $('itemPanel').innerHTML = `
       <div style="display:flex;gap:12px;align-items:center">
-        <img src="${it.thumb}" style="width:70px;height:70px;border-radius:12px;object-fit:cover">
-        <div><b>${esc(it.title)}</b><div class="small">Asking ${money(it.price)}</div></div>
+        ${it.thumb?`<img src="${it.thumb}" style="width:70px;height:70px;border-radius:12px;object-fit:cover">`:'<div style="width:70px;height:70px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:30px">📦</div>'}
+        <div><b>${esc(it.title)}</b><div class="small">${it.price?'Asking '+money(it.price):''}</div></div>
       </div>
+      <label class="lbl">What you paid</label>
+      <div class="row" style="align-items:center"><span style="flex:0 0 auto;font-weight:700">$</span>
+        <input type="number" id="costAmt" inputmode="decimal" placeholder="not entered yet" value="${it.cost==null?'':it.cost}"></div>
       ${it.status==='sold'
-        ? `<p style="margin:16px 0 6px">✅ Sold for <b>${money(it.soldFor)}</b></p><button class="big ghost" id="unsell">Mark as not sold</button>`
+        ? `<p style="margin:16px 0 4px">✅ Sold for <b>${money(it.soldFor)}</b></p>
+           ${pr?`<p style="margin:0 0 10px;font-weight:700;color:${pr.profit>=0?'var(--good)':'#b0182b'}">Profit ${pr.profit<0?'-':''}${money(Math.abs(pr.profit))} · ${pr.margin}% margin</p>`:''}
+           <button class="big" id="saveCost">💾 Save</button>
+           <button class="big ghost" id="unsell" style="margin-top:10px">Mark as not sold</button>`
         : `<label class="lbl">Did it sell? How much did you get?</label>
-           <input type="number" id="soldAmt" inputmode="decimal" value="${it.price}">
-           <div style="height:10px"></div><button class="big" id="markSold" style="background:var(--good)">💰 Mark as SOLD</button>`}
-      <button class="big ghost" id="reopen" style="margin-top:10px">✏️ Open listing again</button>
+           <input type="number" id="soldAmt" inputmode="decimal" value="${it.price||''}">
+           <div style="height:10px"></div><button class="big" id="markSold" style="background:var(--good)">💰 Mark as SOLD</button>
+           <button class="big ghost" id="saveCost" style="margin-top:10px">💾 Just save what I paid</button>`}
+      ${it.result?'<button class="big ghost" id="reopen" style="margin-top:10px">✏️ Open listing again</button>':''}
       <button class="big ghost" id="delItem" style="margin-top:10px;color:#b0182b;background:#ffeef0">🗑️ Delete</button>
       <button class="big ghost" id="closeItem" style="margin-top:10px">Close</button>`;
     $('itemSheet').classList.remove('hidden');
-    const save = fn=>{const h=hist();const x=h.find(y=>y.id===id);fn(x,h);saveHist(h);$('itemSheet').classList.add('hidden');drawHist()};
-    if($('markSold')) $('markSold').onclick=()=>save(x=>{x.status='sold';x.soldFor=+$('soldAmt').value||x.price;toast('Nice sale! 🎉')});
-    if($('unsell')) $('unsell').onclick=()=>save(x=>{x.status='open';delete x.soldFor});
-    $('delItem').onclick=()=>{const h=hist().filter(y=>y.id!==id);saveHist(h);$('itemSheet').classList.add('hidden');drawHist()};
+    const save = fn=>{const h=hist();const x=h.find(y=>y.id===id);
+      const cv=$('costAmt').value.trim(); x.cost = cv===''?null:(+cv||0);
+      fn(x,h);saveHist(h);$('itemSheet').classList.add('hidden');refresh()};
+    if($('markSold')) $('markSold').onclick=()=>save(x=>{x.status='sold';x.soldFor=+$('soldAmt').value||x.price||0;x.soldDate=Date.now();
+      const p=profitOf(x); toast(p?`Nice! You made ${money(p.profit)} 🎉`:'Nice sale! 🎉')});
+    if($('unsell')) $('unsell').onclick=()=>save(x=>{x.status='open';delete x.soldFor;delete x.soldDate});
+    $('saveCost').onclick=()=>save(()=>toast('Saved ✓'));
+    $('delItem').onclick=()=>{if(!confirmDel())return;const h=hist().filter(y=>y.id!==id);saveHist(h);$('itemSheet').classList.add('hidden');refresh()};
     $('closeItem').onclick=()=>$('itemSheet').classList.add('hidden');
-    $('reopen').onclick=()=>{
+    if($('reopen')) $('reopen').onclick=()=>{
       $('itemSheet').classList.add('hidden');
       result = it.result; current = it.id;
       photos = it.thumb?[{thumb:it.thumb,full:it.thumb}]:[]; drawThumbs();
       showView('sell'); showResult(false);
       $('fbTitle').value=it.fbTitle; $('fbDesc').value=it.fbDesc; $('ebTitle').value=it.ebTitle; $('ebDesc').value=it.ebDesc; $('ebSpecs').value=it.ebSpecs; ebLen();
+      $('paidInput').value = it.cost==null?'':it.cost;
       setPrice(it.price,true);
       $('step2').scrollIntoView({behavior:'smooth'});
     };
   }
   $('itemSheet').onclick = e=>{if(e.target.id==='itemSheet')$('itemSheet').classList.add('hidden')};
 
+  /* ---------- profit ---------- */
+  const confirmDel = ()=>confirm('Delete this item for good?');
+  function profitOf(x){
+    if(x.status!=='sold' || x.cost==null) return null;
+    const sold=+x.soldFor||0, cost=+x.cost||0, profit=sold-cost;
+    return {sold,cost,profit,margin: sold>0?Math.round(profit/sold*100):0};
+  }
+  let range='all';
+  $('rangeChips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    $('rangeChips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+    range=c.dataset.r; drawProfit();
+  });
+  function inRange(ts){
+    if(range==='all') return true;
+    const d=new Date(ts), n=new Date();
+    return d.getFullYear()===n.getFullYear() && (range==='year' || d.getMonth()===n.getMonth());
+  }
+  const signed = n=>(n<0?'-':'')+money(Math.abs(n));
+  function flipRow(x,p){
+    return `<div class="hist" data-id="${x.id}" style="padding:9px 0">
+      ${x.thumb?`<img src="${x.thumb}" alt="" style="width:46px;height:46px">`:'<div style="width:46px;height:46px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:22px;flex:none">📦</div>'}
+      <div class="info"><div class="t">${esc(x.title||'Item')}</div>
+        <div class="s">Paid ${money(p.cost)} → Sold ${money(p.sold)}</div></div>
+      <div style="text-align:right;font-weight:800;color:${p.profit>=0?'var(--good)':'#b0182b'}">${signed(p.profit)}<div class="small" style="font-weight:600">${p.margin}%</div></div>
+    </div>`;
+  }
+  function drawProfit(){
+    const h = hist();
+    const sold = h.filter(x=>x.status==='sold' && inRange(x.soldDate||x.date));
+    const flips = sold.map(x=>[x,profitOf(x)]).filter(([,p])=>p);
+    const spent = flips.reduce((s,[,p])=>s+p.cost,0);
+    const made = flips.reduce((s,[,p])=>s+p.sold,0);
+    const profit = made-spent;
+    $('pProfit').textContent = signed(profit);
+    $('pProfit').style.color = profit>=0?'var(--good)':'#b0182b';
+    $('pMargin').textContent = made>0 ? `Average margin: ${Math.round(profit/made*100)}% · You keep ${money(profit/flips.length)} per flip` : 'Average margin: – (mark something sold to see it)';
+    $('pSpent').textContent = money(spent); $('pMade').textContent = money(made); $('pCount').textContent = flips.length;
+    const missing = sold.filter(x=>x.cost==null);
+    $('pMissing').classList.toggle('hidden',!missing.length);
+    $('pMissing').innerHTML = `⚠️ ${missing.length} sold item${missing.length>1?'s are':' is'} missing what you paid, so ${missing.length>1?'they\'re':'it\'s'} not counted. <b style="color:var(--brand)">Tap to fix</b>`;
+    $('pMissing').onclick = ()=>missing[0] && openItem(missing[0].id);
+    const sorted = [...flips].sort((a,b)=>b[1].profit-a[1].profit);
+    $('pBest').innerHTML = sorted.length ? sorted.slice(0,3).map(([x,p])=>flipRow(x,p)).join('') : '<p class="small">No sales yet.</p>';
+    const worst = sorted.length>3 ? sorted.slice(-3).reverse() : [];
+    $('pWorst').innerHTML = worst.length ? worst.map(([x,p])=>flipRow(x,p)).join('') : '<p class="small">Need 4+ sales to compare.</p>';
+    document.querySelectorAll('#pBest .hist,#pWorst .hist').forEach(el=>el.onclick=()=>openItem(el.dataset.id));
+    // unsold inventory (always all-time)
+    const open = h.filter(x=>x.status!=='sold');
+    const inCost = open.reduce((s,x)=>s+(+x.cost||0),0);
+    const ask = open.reduce((s,x)=>s+(+x.price||0),0);
+    $('iCount').textContent = open.length; $('iCost').textContent = money(inCost); $('iAsk').textContent = money(ask);
+    $('iPotential').textContent = open.length ? `If it all sells at asking price, that's about ${signed(ask-inCost)} more profit.` : 'Nothing waiting to sell.';
+  }
+  function refresh(){ drawHist(); drawProfit(); }
+
+  /* quick add */
+  $('quickAddBtn').onclick = ()=>{
+    $('itemPanel').innerHTML = `
+      <h2 style="margin:0 0 6px">➕ Quick add</h2>
+      <label class="lbl">What is it?</label><input type="text" id="qaName" placeholder="e.g. DeWalt drill">
+      <label class="lbl">What you paid</label><input type="number" id="qaPaid" inputmode="decimal" placeholder="0">
+      <label class="lbl">Sold for (leave blank if not sold yet)</label><input type="number" id="qaSold" inputmode="decimal" placeholder="not sold yet">
+      <label class="lbl">Asking price (if still for sale)</label><input type="number" id="qaAsk" inputmode="decimal" placeholder="optional">
+      <div style="height:14px"></div>
+      <button class="big" id="qaSave">Save</button>
+      <button class="big ghost" id="qaClose" style="margin-top:10px">Cancel</button>`;
+    $('itemSheet').classList.remove('hidden');
+    $('qaClose').onclick=()=>$('itemSheet').classList.add('hidden');
+    $('qaSave').onclick=()=>{
+      const name=$('qaName').value.trim(); if(!name){toast('Type what it is');return}
+      const pv=$('qaPaid').value.trim(), sv=$('qaSold').value.trim();
+      const it={id:'m'+Date.now(),date:Date.now(),thumb:'',result:null,posted:[],manual:true,title:name,
+        cost: pv===''?null:(+pv||0), price:+$('qaAsk').value||+sv||0, status: sv?'sold':'open'};
+      if(sv){it.soldFor=+sv||0; it.soldDate=Date.now()}
+      const h=hist(); h.unshift(it); saveHist(h);
+      $('itemSheet').classList.add('hidden'); refresh(); toast('Added ✓');
+    };
+  };
+
   /* ---------- nav ---------- */
   function showView(v){
     document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
     $('sellView').classList.toggle('hidden',v!=='sell');
     $('histView').classList.toggle('hidden',v!=='hist');
+    $('profitView').classList.toggle('hidden',v!=='profit');
     if(v==='hist') drawHist();
+    if(v==='profit') drawProfit();
     window.scrollTo({top:0});
   }
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
