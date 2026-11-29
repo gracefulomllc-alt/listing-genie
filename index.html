@@ -293,7 +293,7 @@
     </ol>
     <label class="lbl">Your key</label>
     <input type="password" id="keyInput" placeholder="Paste key here" autocomplete="off">
-    <p class="small">Your key stays only on this phone.</p>
+    <p class="small">Your key stays only on this phone. <span id="keyPeek"></span></p>
     <label class="lbl">Your city (helps local pricing)</label>
     <input type="text" id="cityInput" placeholder="e.g. Loveland, CO">
     <div style="height:14px"></div>
@@ -329,8 +329,10 @@
   function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
   /* ---------- setup ---------- */
+  const cleanKey = v => String(v||'').replace(/[\s"'`]/g,'');
   function openSetup(first){
     $('keyInput').value = LS.get('lg_key','');
+    const kk=LS.get('lg_key',''); $('keyPeek').textContent = kk ? `Saved key: ${kk.slice(0,4)}…${kk.slice(-4)} (${kk.length} characters)` : '';
     $('cityInput').value = LS.get('lg_city','');
     $('closeSetup').classList.toggle('hidden', !!first);
     const m = LS.get('lg_model',null);
@@ -341,7 +343,7 @@
   $('gearBtn').onclick = ()=>openSetup(false);
   $('closeSetup').onclick = ()=>$('setup').classList.add('hidden');
   $('saveKey').onclick = ()=>{
-    const k = $('keyInput').value.trim();
+    const k = cleanKey($('keyInput').value);
     if(!k){toast('Paste your key first');return}
     if(k!==LS.get('lg_key','')) LS.set('lg_model',null);
     LS.set('lg_key',k); LS.set('lg_city',$('cityInput').value.trim());
@@ -413,7 +415,9 @@
     const list = [LS.get('lg_model',null),'gemini-flash-latest','gemini-2.5-flash'];
     try{
       const r = await fetchT(API+'models?pageSize=200&key='+encodeURIComponent(key),{},10000);
-      if(r.status===400||r.status===403) throw new Error('KEY');
+      if(r.status===400||r.status===403||r.status===401){
+        const e=await r.json().catch(()=>({})); throw new Error('KEY:'+(e.error?.message||('error '+r.status)));
+      }
       if(r.ok){
         const j = await r.json();
         const ok = (j.models||[]).map(m=>({n:m.name.replace('models/',''),g:m.supportedGenerationMethods||[]}))
@@ -422,7 +426,7 @@
         ok.sort((a,b)=>ver(b)-ver(a));
         list.push(...ok);
       }
-    }catch(e){ if(e.message==='KEY') throw new Error('Your key didn\'t work. Tap ⚙️ and paste it again.'); if(e.message==='Cancelled.') throw e; }
+    }catch(e){ if(e.message.startsWith('KEY:')) throw new Error('Google rejected your key. Google says: "'+e.message.slice(4)+'"'); if(e.message==='Cancelled.') throw e; }
     return [...new Set(list.filter(Boolean))].slice(0,3);
   }
 
@@ -443,7 +447,7 @@
     arm(T);
     let stage='upload';
     try{
-      const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctl.signal});
+      const r = await fetch(url,{method:'POST',headers:{'Content-Type':LS.get('lg_ct','application/json')},body,signal:ctl.signal});
       if(!r.ok) return {r};
       stage='wait'; onProgress('thinking');
       const reader=r.body.getReader(), dec=new TextDecoder();
@@ -507,7 +511,7 @@
         const r=res.r;
         const e = await r.json().catch(()=>({}));
         const msg = e.error?.message||('Error '+r.status);
-        if(/API key/i.test(msg)) throw new Error('Your key didn\'t work. Tap ⚙️ and paste it again.');
+        if(/API key|API_KEY|PERMISSION_DENIED|has not been used|is disabled/i.test(msg) || r.status===403 || r.status===401) throw new Error('Google rejected your key. Google says: "'+msg+'"');
         if(withCfg && r.status===400 && /thinking|thought/i.test(msg)) continue;
         if(LS.get('lg_model')===m) LS.set('lg_model',null);
         lastErr = r.status===429 ? 'Free limit reached for now. Wait a minute and try again.' : msg;
@@ -558,14 +562,42 @@ Return ONLY JSON with these keys:
   const msgs = ['Looking at your item…','Figuring out what it is…','Checking what it\'s worth…','Writing your listing…'];
   function setStatus(t){ const el=$('loadStatus'); if(el) el.textContent=t; const o=$('testOut'); if(testing&&o) o.textContent=t; }
   let testing=false;
-  $('testBtn').onclick = async ()=>{
-    const k=$('keyInput').value.trim(); if(k){ if(k!==LS.get('lg_key','')) LS.set('lg_model',null); LS.set('lg_key',k); }
-    const o=$('testOut'); o.classList.remove('hidden'); testing=true; $('testBtn').disabled=true;
+  async function probe(url, opts, ms){
     const t0=Date.now();
-    try{ const {txt}=await askGemini([{text:'Reply with just the word OK.'}],{});
-      o.innerHTML=`✅ Working! ${LS.get('lg_model','')} answered in ${((Date.now()-t0)/1000).toFixed(1)}s`;
-    }catch(e){ o.innerHTML=`❌ ${esc(e.message)} (${((Date.now()-t0)/1000).toFixed(0)}s)`; }
-    finally{ testing=false; $('testBtn').disabled=false; }
+    try{ const r=await fetchT(url,opts,ms); const body=await r.text();
+      let msg=''; try{ msg=JSON.parse(body).error?.message||''; }catch(_){}
+      return {ok:r.ok,status:r.status,msg,body,sec:((Date.now()-t0)/1000).toFixed(1)}; }
+    catch(e){ return {ok:false,err:e.message==='TIMEOUT'?'no answer (timed out)':e.message,sec:((Date.now()-t0)/1000).toFixed(1)}; }
+  }
+  $('testBtn').onclick = async ()=>{
+    const k=cleanKey($('keyInput').value)||LS.get('lg_key',''); if(!k){toast('Paste your key first');return}
+    LS.set('lg_key',k); LS.set('lg_model',null);
+    const o=$('testOut'); o.classList.remove('hidden'); $('testBtn').disabled=true;
+    const lines=[]; const show=()=>{o.innerHTML=lines.join('<br>')};
+    const line=t=>{lines.push(t);show()};
+    const res=r=>r.ok?`✅ OK (${r.sec}s)`:`❌ ${esc(r.err||('error '+r.status+(r.msg?': '+r.msg:'')))} (${r.sec}s)`;
+    line(`Key: ${esc(k.slice(0,4))}…${esc(k.slice(-4))} (${k.length} chars)`);
+    line('1. Checking key… ⏳');
+    const r1=await probe(API+'models?pageSize=200&key='+encodeURIComponent(k),{},15000);
+    lines[1]='1. Key check: '+res(r1); show();
+    if(r1.ok){ try{ const n=JSON.parse(r1.body).models||[]; lines[1]+=` · ${n.length} models`; show(); }catch(_){} }
+    const body=JSON.stringify({contents:[{role:'user',parts:[{text:'Reply with just: OK'}]}]});
+    let found=null;
+    const tries=[['gemini-flash-latest','application/json'],['gemini-flash-latest','text/plain;charset=UTF-8'],['gemini-2.5-flash','text/plain;charset=UTF-8'],['gemini-2.5-flash','application/json']];
+    for(const [m,ct] of tries){
+      const label=`2. ${m} (${ct.startsWith('text')?'simple':'normal'} mode): `;
+      line(label+'⏳');
+      const r=await probe(API+'models/'+m+':generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':ct},body},15000);
+      lines[lines.length-1]=label+res(r); show();
+      if(r.ok){ found={m,ct}; break; }
+    }
+    if(found){
+      LS.set('lg_model',found.m); LS.set('lg_ct',found.ct);
+      line(`<b style="color:var(--good)">🎉 Fixed! Using ${found.m}. Close this and try your item.</b>`);
+    } else {
+      line('<b style="color:#b0182b">Still not working. Screenshot this and send it to me.</b>');
+    }
+    $('testBtn').disabled=false;
   };
   $('cancelBtn').onclick = ()=>{ if(cancelCtl) cancelCtl.abort('cancel'); };
   $('goBtn').onclick = async ()=>{
