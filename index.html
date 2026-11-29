@@ -412,7 +412,7 @@
   }
 
   async function pickModels(key){
-    const list = [LS.get('lg_model',null),'gemini-flash-latest','gemini-2.5-flash'];
+    const list = [LS.get('lg_model',null),'gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite'];
     try{
       const r = await fetchT(API+'models?pageSize=200&key='+encodeURIComponent(key),{},10000);
       if(r.status===400||r.status===403||r.status===401){
@@ -427,7 +427,7 @@
         list.push(...ok);
       }
     }catch(e){ if(e.message.startsWith('KEY:')) throw new Error('Google rejected your key. Google says: "'+e.message.slice(4)+'"'); if(e.message==='Cancelled.') throw e; }
-    return [...new Set(list.filter(Boolean))].slice(0,3);
+    return [...new Set(list.filter(Boolean))].slice(0,6);
   }
 
   // speed: keep the AI's "thinking" short; includeThoughts streams progress so we know it's alive
@@ -478,12 +478,20 @@
   }
 
   async function askGemini(parts, extra, tools){
+    try{ return await askOnce(parts, extra, tools); }
+    catch(e){
+      if(!e.retryIn || e.retryIn>65) throw e;
+      for(let s=Math.ceil(e.retryIn)+2; s>0; s--){ setStatus(`Google's free limit: waiting ${s}s, then trying again…`); await new Promise(r=>setTimeout(r,1000)); if(cancelCtl?.signal.reason==='cancel') throw new Error('Cancelled.'); }
+      return await askOnce(parts, extra, tools);
+    }
+  }
+  async function askOnce(parts, extra, tools){
     const key = LS.get('lg_key','');
     if(!key){openSetup(true);throw new Error('Add your free key first (tap ⚙️).')}
     setStatus('Connecting…');
     const models = await pickModels(key);
     const kb = Math.round(JSON.stringify(parts).length/1024);
-    let lastErr='', timeouts=0;
+    let lastErr='', timeouts=0, retryIn=0, limited=0;
     for(const m of models){
       for(const withCfg of [true,false]){
         const body={contents:[{role:'user',parts}],generationConfig: withCfg?genConfig(m,extra):{temperature:0.3,...extra}};
@@ -514,11 +522,21 @@
         if(/API key|API_KEY|PERMISSION_DENIED|has not been used|is disabled/i.test(msg) || r.status===403 || r.status===401) throw new Error('Google rejected your key. Google says: "'+msg+'"');
         if(withCfg && r.status===400 && /thinking|thought/i.test(msg)) continue;
         if(LS.get('lg_model')===m) LS.set('lg_model',null);
-        lastErr = r.status===429 ? 'Free limit reached for now. Wait a minute and try again.' : msg;
+        if(r.status===429){
+          limited++;
+          const ri=(e.error?.details||[]).find(d=>d.retryDelay); const sec=ri?parseFloat(ri.retryDelay):30;
+          retryIn = retryIn? Math.min(retryIn,sec) : sec;
+          lastErr = /limit:\s*0\b/.test(msg)
+            ? 'Google gives this key no free uses for these AI models. Google says: "'+msg.slice(0,220)+'"'
+            : 'Google\'s free limit is used up for now. Google says: "'+msg.slice(0,220)+'"';
+          setStatus(`${m} is busy (free limit), trying another…`);
+        } else lastErr = msg;
         break;
       }
     }
-    throw new Error(lastErr||'Something went wrong. Try again.');
+    const err=new Error(lastErr||'Something went wrong. Try again.');
+    if(limited && !/limit:\s*0\b/.test(lastErr)) err.retryIn=retryIn||30;
+    throw err;
   }
 
   function buildPrompt(){
