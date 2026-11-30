@@ -1004,6 +1004,21 @@ Reply with ONLY JSON:
     window.scrollTo({top:0});
   }
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+  /* ---------- import a ready-made listing from a link (#add=...) ---------- */
+  try{
+    const m=location.hash.match(/^#add=(.+)$/);
+    if(m){
+      const b64=m[1].replace(/-/g,'+').replace(/_/g,'/');
+      const json=decodeURIComponent(escape(atob(b64)));
+      const d=JSON.parse(json);
+      history.replaceState(null,'',location.pathname);
+      result=d.result; photos=[]; drawThumbs();
+      $('paidInput').value = d.cost==null?'':d.cost;
+      showView('sell'); showResult(true);
+      toast('Listing added to the app ✓');
+      setTimeout(()=>$('step2').scrollIntoView({behavior:'smooth'}),300);
+    }
+  }catch(e){ toast('Could not open that link'); }
 })();
 </script>
 </body>
