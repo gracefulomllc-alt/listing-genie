@@ -378,7 +378,7 @@
     for(const f of [...files]){
       if(photos.length>=6){toast('6 photos max');break}
       try{
-        photos.push({full:await shrink(f,1024,.8), thumb:await shrink(f,220,.7), file:f});
+        photos.push({full:await shrink(f,800,.75), thumb:await shrink(f,220,.7), file:f});
       }catch(e){toast(e.message)}
     }
     $('camInput').value=''; $('libInput').value='';
@@ -432,7 +432,7 @@
 
   // speed: keep the AI's "thinking" short; includeThoughts streams progress so we know it's alive
   function genConfig(m, extra){
-    const c={temperature:0.3,...extra, thinkingConfig:{includeThoughts:true}};
+    const c={temperature:0.3,...extra, thinkingConfig:{}};
     if(/gemini-2\.5/.test(m)) c.thinkingConfig.thinkingBudget=0;
     else if(/gemini-[3-9]/.test(m)) c.thinkingConfig.thinkingLevel='low';
     return c;
@@ -477,6 +477,20 @@
     }finally{ clearTimeout(idle); clearTimeout(hard); }
   }
 
+  async function plainCall(url, body, onProgress){
+    const t0=Date.now(); const tick=setInterval(()=>onProgress(Math.round((Date.now()-t0)/1000)),1000);
+    try{
+      let r;
+      try{ r = await fetchT(url,{method:'POST',headers:{'Content-Type':LS.get('lg_ct','application/json')},body},90000); }
+      catch(e){ if(e.message==='TIMEOUT') throw new Error('TIMEOUT:wait'); throw e; }
+      if(!r.ok) return {r};
+      const j=await r.json();
+      const c=j.candidates?.[0];
+      const text=(c?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
+      return {ok:true,text,gm:c?.groundingMetadata,block:j.promptFeedback?.blockReason};
+    } finally { clearInterval(tick); }
+  }
+
   async function askGemini(parts, extra, tools){
     try{ return await askOnce(parts, extra, tools); }
     catch(e){
@@ -499,13 +513,13 @@
         setStatus(`Sending ${kb} KB to ${m}…`);
         let res;
         try{
-          res = await streamCall(API+'models/'+m+':streamGenerateContent?alt=sse&key='+encodeURIComponent(key), JSON.stringify(body),
-            st=>setStatus(st==='thinking'?`${m} is thinking…`:`${m} is writing…`));
+          res = await plainCall(API+'models/'+m+':generateContent?key='+encodeURIComponent(key), JSON.stringify(body),
+            sec=>setStatus(`Sent ${kb} KB · waiting for ${m}… ${sec}s`));
         }catch(e){
           if(e.message.startsWith('TIMEOUT')){
             const st=e.message.split(':')[1];
             lastErr = st==='upload' ? `Google's AI didn't respond (sent ${kb} KB). Check your signal or Wi-Fi, then tap ⚙️ → Test connection.`
-                    : 'The AI took too long to answer. Try again in a minute.';
+                    : `The AI didn't answer within 90s (sent ${kb} KB to ${m}). Tap ⚙️ → Test connection and send me a screenshot.`;
             timeouts++; if(timeouts>=2) throw new Error(lastErr);
             break;
           }
@@ -611,7 +625,16 @@ Return ONLY JSON with these keys:
     }
     if(found){
       LS.set('lg_model',found.m); LS.set('lg_ct',found.ct);
-      line(`<b style="color:var(--good)">🎉 Fixed! Using ${found.m}. Close this and try your item.</b>`);
+      // 3. photo test with a tiny picture
+      const c=document.createElement('canvas'); c.width=c.height=96; const g=c.getContext('2d');
+      g.fillStyle='#e53238'; g.fillRect(0,0,96,96); g.fillStyle='#fff'; g.fillRect(28,28,40,40);
+      const img=c.toDataURL('image/jpeg',.8).split(',')[1];
+      line('3. Photo test: ⏳');
+      const pbody=JSON.stringify({contents:[{role:'user',parts:[{text:'What colors are in this picture? Answer in 3 words.'},{inline_data:{mime_type:'image/jpeg',data:img}}]}]});
+      const r3=await probe(API+'models/'+found.m+':generateContent?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':found.ct},body:pbody},30000);
+      lines[lines.length-1]='3. Photo test: '+res(r3); show();
+      line(r3.ok?`<b style="color:var(--good)">🎉 All good! Using ${found.m}. Close this and try your item.</b>`
+                :'<b style="color:#b0182b">Text works but photos don\'t. Screenshot this and send it to me.</b>');
     } else {
       line('<b style="color:#b0182b">Still not working. Screenshot this and send it to me.</b>');
     }
