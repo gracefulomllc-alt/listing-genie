@@ -1,0 +1,35 @@
+{
+ "name": "Papasan chair",
+ "version": 1,
+ "items": [
+  {
+   "key": "papasan-1",
+   "title": "Oversized 45\" Papasan Chair \u2013 Black/Brown",
+   "cost": null,
+   "price": 70,
+   "result": {
+    "item_name": "45\" Papasan Chair \u2013 Black Rattan Frame with Brown Plush Cushion",
+    "confidence": "high",
+    "price_fair": 70,
+    "price_quick": 55,
+    "price_high": 90,
+    "price_reason": "New 42\" papasan sets sell for about $180\u2013$230. Used ones in good shape usually go for $50\u2013$90 locally, and the bigger 45\" size and plush cushion help.",
+    "check_this": "Measure the height and add it if you want. Big item \u2013 Facebook local listing.",
+    "search_query": "papasan chair black rattan brown cushion",
+    "fb_title": "Oversized 45\" Papasan Chair \u2013 Black Frame, Plush Brown Cushion",
+    "fb_description": "Oversized papasan chair \u2014 black rattan frame with a thick, plush chocolate-brown cushion. Super comfy for reading, gaming or a cozy corner.\n\n\ud83d\udccf SIZE\n\u2022 45\" wide bowl (bigger than the standard 42\")\n\u2022 Bowl lifts off the base, so it fits in most SUVs and trucks\n\n\u2b50 FEATURES\n\u2022 Sturdy bent-and-wrapped rattan frame with a black finish\n\u2022 Thick tufted cushion in soft brown plush\n\u2022 Frame and cushion included\n\n\ud83d\udd0e CONDITION\n\u2022 Used, good condition, clean and comfortable\n\u2022 Some scuffs on the black finish of the frame (see photos)\n\n\ud83d\udcb2 New papasan sets like this run about $180\u2013$230.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Papasan Chair 45\" Black Rattan Frame Brown Plush Cushion Local Pickup",
+    "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Type": "Papasan Chair",
+     "Frame Material": "Rattan",
+     "Frame Color": "Black",
+     "Cushion Color": "Brown",
+     "Width": "45 in",
+     "Condition": "Used \u2013 good"
+    }
+   }
+  }
+ ]
+}
