@@ -171,6 +171,7 @@
     <div class="card hidden" id="stockCard">
       <div class="step"><div class="num">📸</div> Get store photos</div>
       <p class="small" style="margin-top:0">Find nice product pictures to add next to your own. Open one, <b>press and hold the picture → Save to Photos</b>, then add it when you post.</p>
+      <button class="big" id="stockInApp" style="margin-bottom:6px">🔍 Show store photos here</button>
       <div class="thumbs" id="stockImgs"></div>
       <div class="row" style="margin-top:10px">
         <a class="link" id="gImg" target="_blank" rel="noopener" style="margin:0">🖼️ Google Images</a>
@@ -303,6 +304,22 @@
     <p class="small hidden" id="testOut" style="text-align:center;margin:8px 0 0"></p>
     <button class="big ghost hidden" id="closeSetup" style="margin-top:10px">Close</button>
     <p class="small hidden" id="modelInfo" style="text-align:center"></p>
+  </div>
+</div>
+
+<!-- Store photo picker -->
+<div class="sheet hidden" id="picSheet" style="z-index:40">
+  <div class="panel">
+    <h2 style="margin:0 0 8px">🔍 Store photos</h2>
+    <div class="row"><input type="text" id="picQ" style="flex:3"><button class="copy" id="picGo" style="flex:1;font-size:15px">Search</button></div>
+    <p class="small" id="picMsg" style="margin:8px 0"></p>
+    <div id="picGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>
+    <div id="picPick" class="hidden" style="margin-top:12px">
+      <img id="picBig" style="width:100%;max-height:300px;object-fit:contain;border-radius:12px;background:#f3f1fb" referrerpolicy="no-referrer">
+      <button class="big" id="picUse" style="margin-top:10px">✅ Use this photo</button>
+      <button class="big ghost" id="picSave" style="margin-top:10px">⬇️ Save to my phone (for posting)</button>
+    </div>
+    <button class="big ghost" id="picClose" style="margin-top:12px">Close</button>
   </div>
 </div>
 
@@ -872,6 +889,57 @@ Reply with ONLY JSON:
   }
   const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+  /* ---------- in-app store photo picker (uses the site's own image helper) ---------- */
+  const proxied = u => '/.netlify/functions/img-proxy?u='+encodeURIComponent(u);
+  let picCb=null, picSel=null;
+  function openPicker(q, onUse){ picCb=onUse; $('picQ').value=q; $('picSheet').classList.remove('hidden'); searchPics(); }
+  $('picClose').onclick=()=>$('picSheet').classList.add('hidden');
+  $('picGo').onclick=()=>searchPics();
+  $('picQ').onkeydown=e=>{ if(e.key==='Enter') searchPics(); };
+  async function searchPics(){
+    const q=$('picQ').value.trim(); if(!q) return;
+    $('picGrid').innerHTML=''; $('picPick').classList.add('hidden'); $('picMsg').textContent='Searching…';
+    try{
+      const r=await fetchT('/.netlify/functions/img-search?q='+encodeURIComponent(q),{},20000);
+      const j=await r.json();
+      if(!j.images?.length){ $('picMsg').innerHTML='No pictures found. Try fewer words, or <a target="_blank" rel="noopener" style="color:var(--brand)" href="https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q)+'">open Google Images</a>.'; return; }
+      $('picMsg').textContent='Tap a picture to pick it.';
+      j.images.forEach(im=>{
+        const img=new Image(); img.referrerPolicy='no-referrer'; img.src=im.thumb; img.alt='';
+        img.style.cssText='width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#f3f1fb;border:3px solid transparent';
+        img.onerror=()=>{ if(!img.dataset.p){ img.dataset.p=1; img.src=proxied(im.thumb); } else img.remove(); };
+        img.onclick=()=>{ picSel=im; $('picGrid').querySelectorAll('img').forEach(x=>x.style.borderColor='transparent'); img.style.borderColor='var(--brand)';
+          $('picBig').src=im.thumb; $('picBig').onerror=null; $('picPick').classList.remove('hidden'); $('picPick').scrollIntoView({behavior:'smooth'}); };
+        $('picGrid').appendChild(img);
+      });
+    }catch(e){ $('picMsg').textContent='Photo search isn\'t working right now ('+e.message+').'; }
+  }
+  async function getPicBlob(){
+    for(const u of [picSel.url, picSel.thumb]){
+      try{ const r=await fetchT(proxied(u),{},20000); if(r.ok){ const b=await r.blob(); if(b.type.startsWith('image/')) return b; } }catch(_){}
+    }
+    throw new Error('Could not download that picture. Try another one.');
+  }
+  $('picUse').onclick=async()=>{
+    const b=$('picUse'); b.disabled=true; b.textContent='Saving…';
+    try{ const blob=await getPicBlob(); await picCb(blob); $('picSheet').classList.add('hidden'); toast('Photo added ✓'); }
+    catch(e){ toast(e.message); }
+    finally{ b.disabled=false; b.textContent='✅ Use this photo'; }
+  };
+  $('picSave').onclick=async()=>{
+    try{
+      const blob=await getPicBlob(); const ext=(blob.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+      const file=new File([blob],'listing-photo.'+ext,{type:blob.type});
+      if(navigator.canShare && navigator.canShare({files:[file]})) await navigator.share({files:[file]});
+      else { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=file.name; document.body.appendChild(a); a.click(); a.remove(); }
+    }catch(e){ if(e.name!=='AbortError') toast(e.message); }
+  };
+  $('stockInApp').onclick=()=>openPicker(result?.search_query||result?.item_name||'', async blob=>{
+    const file=new File([blob],'store.jpg',{type:blob.type});
+    photos.push({full:await shrink(file,800,.75), thumb:await shrink(file,220,.7), file}); drawThumbs();
+    if(current && photos.length===1){ const h=hist(); const x=h.find(y=>y.id===current); if(x){ x.thumb=photos[0].thumb; saveHist(h);} }
+  });
+
   let photoFor=null, reopenAfter=false;
   function pickItemPhoto(id, fromSheet){ photoFor=id; reopenAfter=!!fromSheet; $('itemPhotoInput').click(); }
   $('itemPhotoInput').onchange = async e=>{
@@ -893,7 +961,7 @@ Reply with ONLY JSON:
       </div>
       <div class="row" style="margin-top:12px">
         <button class="big ghost" id="addPic" style="padding:12px;font-size:15px">📷 ${it.thumb?'Change':'Add'} photo</button>
-        <a class="link" id="findPic" target="_blank" rel="noopener" style="margin:0;padding:12px;font-size:15px" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(it.result?.search_query||it.title||'')}">🔍 Store photo</a>
+        <button class="big ghost" id="findPic" style="padding:12px;font-size:15px">🔍 Store photo</button>
       </div>
       <label class="lbl">What you paid</label>
       <div class="row" style="align-items:center"><span style="flex:0 0 auto;font-weight:700">$</span>
@@ -919,6 +987,10 @@ Reply with ONLY JSON:
     if($('unsell')) $('unsell').onclick=()=>save(x=>{x.status='open';delete x.soldFor;delete x.soldDate});
     $('saveCost').onclick=()=>save(()=>toast('Saved ✓'));
     $('addPic').onclick=()=>pickItemPhoto(id, true);
+    $('findPic').onclick=()=>openPicker((it.result?.search_query||it.title||'').replace(/\s*\(#\d+\)$/,''), async blob=>{
+      const thumb=await shrink(blob,300,.72);
+      const h=hist(); const x=h.find(y=>y.id===id); x.thumb=thumb; saveHist(h); refresh(); openItem(id);
+    });
     $('delItem').onclick=()=>{if(!confirmDel())return;const h=hist().filter(y=>y.id!==id);saveHist(h);$('itemSheet').classList.add('hidden');refresh()};
     $('closeItem').onclick=()=>$('itemSheet').classList.add('hidden');
     if($('reopen')) $('reopen').onclick=()=>{
