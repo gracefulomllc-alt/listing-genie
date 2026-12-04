@@ -1,0 +1,81 @@
+{
+ "name": "Ceiling fans",
+ "version": 1,
+ "items": [
+  {
+   "key": "calavar-fan-1",
+   "title": "Harbor Breeze Calavar 52\" Black Ceiling Fan w/ Light + Remote \u2013 NEW",
+   "cost": 30.32,
+   "price": 95,
+   "result": {
+    "item_name": "Harbor Breeze Calavar 52\" Matte Black LED Outdoor Ceiling Fan with Light & Remote",
+    "confidence": "high",
+    "price_fair": 95,
+    "price_quick": 80,
+    "price_high": 120,
+    "price_reason": "Lowe's sells it for $209.98. New-in-box fans usually sell locally for about 40\u201350% of that.",
+    "check_this": "",
+    "search_query": "Harbor Breeze Calavar 52 matte black ceiling fan",
+    "fb_title": "Harbor Breeze Calavar 52\" Black Ceiling Fan w/ Light + Remote \u2013 NEW",
+    "fb_description": "Brand new Harbor Breeze Calavar 52\" Matte Black LED Outdoor Ceiling Fan with Light & Remote \u2014 never used or installed, in the box.\n\n\ud83d\udccf SIZE\n\u2022 52\" blade span \u2013 right for bedrooms, offices and medium living rooms\n\u2022 Rated for covered outdoor spaces (porches and patios) or indoors\n\n\u2b50 FEATURES\n\u2022 Modern 3-blade design in matte black\n\u2022 Built-in LED light\n\u2022 Remote control included\n\u2022 Works indoors or on a covered patio\n\n\ud83d\udcb2 Lowe's price: $209.98 \u2014 yours for $95.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Harbor Breeze Calavar 52 in Matte Black LED Outdoor Ceiling Fan Light Remote NEW",
+    "ebay_description": "Brand new Harbor Breeze Calavar 52\" Matte Black LED Outdoor Ceiling Fan with Light & Remote \u2014 never used or installed, in the box.\n\n\ud83d\udccf SIZE\n\u2022 52\" blade span \u2013 right for bedrooms, offices and medium living rooms\n\u2022 Rated for covered outdoor spaces (porches and patios) or indoors\n\n\u2b50 FEATURES\n\u2022 Modern 3-blade design in matte black\n\u2022 Built-in LED light\n\u2022 Remote control included\n\u2022 Works indoors or on a covered patio\n\nCondition: New in box.\n\nShips fast and packed well.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Brand": "Harbor Breeze",
+     "Model": "Calavar",
+     "Type": "Ceiling Fan",
+     "Blade Span": "52 in",
+     "Color": "Matte Black",
+     "Light": "LED",
+     "Remote": "Included",
+     "Location": "Indoor/Covered Outdoor"
+    },
+    "retail": {
+     "retail_price": 209.98,
+     "store": "Lowe's",
+     "note": "",
+     "sources": []
+    }
+   }
+  },
+  {
+   "key": "blitz-fan-1",
+   "title": "Fanimation Blitz 56\" Black Ceiling Fan w/ Light + Remote \u2013 NEW",
+   "cost": 40.43,
+   "price": 125,
+   "result": {
+    "item_name": "Fanimation Studio Collection Blitz 56\" Black LED Outdoor Ceiling Fan with Light & Remote",
+    "confidence": "high",
+    "price_fair": 125,
+    "price_quick": 100,
+    "price_high": 150,
+    "price_reason": "Lowe's sells it for $279.98. New-in-box fans usually sell locally for about 40\u201350% of that.",
+    "check_this": "",
+    "search_query": "Fanimation Blitz 56 black ceiling fan",
+    "fb_title": "Fanimation Blitz 56\" Black Ceiling Fan w/ Light + Remote \u2013 NEW",
+    "fb_description": "Brand new Fanimation Studio Collection Blitz 56\" Black LED Outdoor Ceiling Fan with Light & Remote \u2014 never used or installed, in the box.\n\n\ud83d\udccf SIZE\n\u2022 56\" blade span \u2013 great for living rooms, great rooms and big patios\n\u2022 Rated for covered outdoor spaces (porches and patios) or indoors\n\n\u2b50 FEATURES\n\u2022 Modern 7-blade design in black\n\u2022 Built-in LED light\n\u2022 Remote control included\n\u2022 Works indoors or on a covered patio\n\n\ud83d\udcb2 Lowe's price: $279.98 \u2014 yours for $125.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Fanimation Blitz 56 in Black LED Outdoor Ceiling Fan Light Remote 7 Blade NEW",
+    "ebay_description": "Brand new Fanimation Studio Collection Blitz 56\" Black LED Outdoor Ceiling Fan with Light & Remote \u2014 never used or installed, in the box.\n\n\ud83d\udccf SIZE\n\u2022 56\" blade span \u2013 great for living rooms, great rooms and big patios\n\u2022 Rated for covered outdoor spaces (porches and patios) or indoors\n\n\u2b50 FEATURES\n\u2022 Modern 7-blade design in black\n\u2022 Built-in LED light\n\u2022 Remote control included\n\u2022 Works indoors or on a covered patio\n\nCondition: New in box.\n\nShips fast and packed well.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Brand": "Fanimation",
+     "Model": "Blitz",
+     "Type": "Ceiling Fan",
+     "Blade Span": "56 in",
+     "Number of Blades": "7",
+     "Color": "Black",
+     "Light": "LED",
+     "Remote": "Included",
+     "Location": "Indoor/Covered Outdoor"
+    },
+    "retail": {
+     "retail_price": 279.98,
+     "store": "Lowe's",
+     "note": "",
+     "sources": []
+    }
+   }
+  }
+ ]
+}
