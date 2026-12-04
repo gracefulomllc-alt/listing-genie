@@ -1,5 +1,6 @@
 {
  "name": "Lowe's haul \u2013 Dec 3",
+ "version": 2,
  "items": [
   {
    "key": "samsung-fridge-1",
@@ -7,33 +8,32 @@
    "cost": 304.65,
    "price": 950,
    "result": {
-    "item_name": "Samsung Bespoke AI Mega Capacity 3-Door French Door Refrigerator",
+    "item_name": "Samsung Bespoke AI Mega Capacity 3-Door French Door Refrigerator (Standard-Depth, Stainless)",
     "confidence": "high",
     "price_fair": 950,
     "price_quick": 800,
     "price_high": 1150,
     "price_reason": "Lowe's regular price is $1,899. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
+    "check_this": "Add the model number from the box label to the listing. Big item \u2013 Facebook local listing.",
     "search_query": "Samsung Bespoke AI mega capacity 3-door french door refrigerator",
     "fb_title": "Samsung Bespoke AI 3-Door French Door Fridge \u2013 NEW",
-    "fb_description": "Brand new Samsung Bespoke AI Mega Capacity 3-Door French Door Refrigerator.\n\n\u2022 Standard-depth, Mega Capacity, 36\" wide\n\u2022 Fingerprint-resistant stainless steel\n\u2022 Ice maker + water/ice dispenser\n\u2022 Brand new \u2013 never installed\n\nRetails for $1,899 at Lowe's \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "Samsung Bespoke AI Mega Capacity 3-Door French Door Refrigerator",
+    "fb_description": "Brand new Samsung Bespoke AI Mega Capacity 3-Door French Door Refrigerator (Standard-Depth, Stainless) \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 36\" wide standard-depth French door (fits a standard 36\" fridge opening)\n\u2022 About 70\" tall to the top of the hinge\n\u2022 About 34.6\" deep without handles, 36.25\" with handles\n\u2022 Measure your opening, and allow room for the doors to swing\n\n\u2b50 FEATURES\n\u2022 Mega Capacity \u2013 about 31 cu ft\n\u2022 Water and ice dispenser plus ice maker\n\u2022 Fingerprint-resistant stainless steel\n\u2022 Bespoke AI smart features\n\n\ud83d\udcb2 Lowe's price: $1,899 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Samsung Bespoke AI Mega Capacity 3-Door French Door Refrigerator (Standard-Depth",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Samsung",
      "Type": "French Door Refrigerator",
      "Width": "36 in",
-     "Finish": "Fingerprint Resistant Stainless Steel"
+     "Depth": "Standard"
     },
     "retail": {
      "retail_price": 1899,
      "store": "Lowe's",
-     "note": "Lowe's regular price $1,899.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "frigidaire-wall-oven-1",
@@ -41,34 +41,33 @@
    "cost": 320.74,
    "price": 1200,
    "result": {
-    "item_name": "Frigidaire Gallery 27\" Double Electric Wall Oven with Air Fry",
+    "item_name": "Frigidaire Gallery 27\" Double Electric Wall Oven with Total Convection & Air Fry",
     "confidence": "high",
     "price_fair": 1200,
     "price_quick": 1000,
     "price_high": 1500,
     "price_reason": "Stores sell it for about $2,599. New-in-box items like this usually sell locally for about 46% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Frigidaire Gallery 27 double wall oven air fry",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Frigidaire Gallery GCWD2767AF",
     "fb_title": "Frigidaire Gallery 27\" Double Wall Oven w/ Air Fry \u2013 NEW",
-    "fb_description": "Brand new Frigidaire Gallery 27\" Double Electric Wall Oven with Air Fry.\n\n\u2022 27\" built-in double electric wall oven\n\u2022 Total Convection with Air Fry\n\u2022 Self-clean\n\u2022 Brand new \u2013 never installed\n\nRetails for about $2,599 \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "Frigidaire Gallery 27\" Double Electric Wall Oven with Air Fry",
+    "fb_description": "Brand new Frigidaire Gallery 27\" Double Electric Wall Oven with Total Convection & Air Fry \u2014 never used or installed.\nModel: GCWD2767AF\n\n\ud83d\udccf SIZE\n\u2022 Oven size: 27\" W x 50 7/8\" H x 24 3/4\" D\n\u2022 Cabinet cutout: 24 7/8\"\u201325 1/4\" W x 48 7/8\"\u201350 1/4\" H\n\u2022 Needs 240V electric (hardwired)\n\n\u2b50 FEATURES\n\u2022 Two ovens, 3.8 cu ft each (7.6 cu ft total)\n\u2022 Total Convection with Air Fry, No Preheat and Slow Cook modes\n\u2022 Self-clean and steam-clean\n\u2022 Touch controls\n\n\ud83d\udcb2 Retails for about $2,599 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Frigidaire Gallery 27\" Double Electric Wall Oven with Total Convection & Air Fry",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Frigidaire",
      "Series": "Gallery",
+     "Model": "GCWD2767AF",
      "Type": "Double Wall Oven",
-     "Width": "27 in",
-     "Fuel": "Electric"
+     "Width": "27 in"
     },
     "retail": {
      "retail_price": 2599,
      "store": "Lowe's",
-     "note": "Lowe's regular price $2,599.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "bosch-cooktop-1",
@@ -76,22 +75,23 @@
    "cost": 264.54,
    "price": 750,
    "result": {
-    "item_name": "Bosch 800 Series 30\" Electric Cooktop (Black)",
+    "item_name": "Bosch 800 Series 30\" Electric Cooktop \u2013 Black, Frameless",
     "confidence": "high",
     "price_fair": 750,
     "price_quick": 600,
     "price_high": 900,
     "price_reason": "Lowe's regular price is $1,649. New-in-box items like this usually sell locally for about 45% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Bosch 800 series 30 electric cooktop NET8069",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Bosch NET8069UC",
     "fb_title": "Bosch 800 Series 30\" Electric Cooktop \u2013 NEW",
-    "fb_description": "Brand new Bosch 800 Series 30\" Electric Cooktop (Black).\n\n\u2022 30\", 4 elements, smooth black glass\n\u2022 SpeedBoost for fast boiling\n\u2022 Brand new \u2013 never installed\n\nRetails for $1,649 at Lowe's \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "Bosch 800 Series 30\" Electric Cooktop (Black)",
+    "fb_description": "Brand new Bosch 800 Series 30\" Electric Cooktop \u2013 Black, Frameless \u2014 never used or installed.\nModel: NET8069UC\n\n\ud83d\udccf SIZE\n\u2022 Cooktop size: 31\" W x 21 1/4\" D, about 4\" below the counter\n\u2022 Counter cutout: 28 3/4\" W x 19 7/8\" D\n\u2022 Needs 208\u2013240V, 40A circuit (hardwired, no plug)\n\u2022 Weighs 27 lbs\n\n\u2b50 FEATURES\n\u2022 4 elements, including a 3,600W SpeedBoost element for fast boiling\n\u2022 17 heat settings (PreciseSelect touch controls)\n\u2022 Smooth black glass, frameless look\n\n\ud83d\udcb2 Lowe's price: $1,649 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Bosch 800 Series 30\" Electric Cooktop \u2013 Black, Frameless",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Bosch",
      "Series": "800 Series",
+     "Model": "NET8069UC",
      "Type": "Electric Cooktop",
      "Width": "30 in",
      "Burners": "4"
@@ -99,11 +99,10 @@
     "retail": {
      "retail_price": 1649,
      "store": "Lowe's",
-     "note": "Lowe's regular price $1,649.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "frigidaire-gas-cooktop-1",
@@ -111,34 +110,33 @@
    "cost": 160.26,
    "price": 300,
    "result": {
-    "item_name": "Frigidaire 30\" 4-Burner Stainless Gas Cooktop",
+    "item_name": "Frigidaire 30\" 4-Burner Gas Cooktop \u2013 Stainless",
     "confidence": "high",
     "price_fair": 300,
     "price_quick": 250,
     "price_high": 375,
     "price_reason": "Lowe's regular price is $599. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Frigidaire 30 gas cooktop stainless 4 burner",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Frigidaire FCCG3027AS",
     "fb_title": "Frigidaire 30\" Gas Cooktop, Stainless \u2013 NEW",
-    "fb_description": "Brand new Frigidaire 30\" 4-Burner Stainless Gas Cooktop.\n\n\u2022 30\", 4 sealed gas burners\n\u2022 Stainless steel, cast-iron grates\n\u2022 Brand new \u2013 never installed\n\nRetails for $599 at Lowe's \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "Frigidaire 30\" 4-Burner Stainless Gas Cooktop",
+    "fb_description": "Brand new Frigidaire 30\" 4-Burner Gas Cooktop \u2013 Stainless \u2014 never used or installed.\nModel: FCCG3027AS\n\n\ud83d\udccf SIZE\n\u2022 Cooktop size: 30\" W x 21\" D x 2 7/16\" H\n\u2022 Counter cutout: 27 1/4\"\u201329 5/16\" W x 19\"\u201320\" D\n\u2022 Plugs into a 120V outlet for the igniters\n\n\u2b50 FEATURES\n\u2022 4 sealed burners, including a quick-boil burner and a simmer burner\n\u2022 Continuous cast-iron grates\n\u2022 Natural gas, with an LP (propane) conversion kit included\n\u2022 Can be installed over a Frigidaire single wall oven\n\n\ud83d\udcb2 Lowe's price: $599 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Frigidaire 30\" 4-Burner Gas Cooktop \u2013 Stainless",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Frigidaire",
+     "Model": "FCCG3027AS",
      "Type": "Gas Cooktop",
      "Width": "30 in",
-     "Burners": "4",
-     "Finish": "Stainless Steel"
+     "Burners": "4"
     },
     "retail": {
      "retail_price": 599,
      "store": "Lowe's",
-     "note": "Lowe's regular price $599.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "kitchenaid-dishwasher-1",
@@ -146,17 +144,17 @@
    "cost": 106.95,
    "price": 325,
    "result": {
-    "item_name": "KitchenAid 24\" Top Control Built-In Dishwasher (PrintShield Stainless)",
+    "item_name": "KitchenAid 24\" Top-Control Built-In Dishwasher \u2013 PrintShield Stainless",
     "confidence": "high",
     "price_fair": 325,
     "price_quick": 275,
     "price_high": 400,
     "price_reason": "Lowe's regular price is $559. New-in-box items like this usually sell locally for about 58% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "KitchenAid 24 top control dishwasher printshield",
+    "check_this": "Add the model number from the box label to the listing. Big item \u2013 Facebook local listing.",
+    "search_query": "KitchenAid 24 top control dishwasher PrintShield",
     "fb_title": "KitchenAid 24\" Built-In Dishwasher \u2013 NEW",
-    "fb_description": "Brand new KitchenAid 24\" Top Control Built-In Dishwasher (PrintShield Stainless).\n\n\u2022 24\" top-control built-in\n\u2022 PrintShield stainless (fingerprint resistant)\n\u2022 Brand new \u2013 never installed\n\nRetails for $559 at Lowe's \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "KitchenAid 24\" Top Control Built-In Dishwasher (PrintShield Stainless)",
+    "fb_description": "Brand new KitchenAid 24\" Top-Control Built-In Dishwasher \u2013 PrintShield Stainless \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 Fits a standard 24\" built-in dishwasher opening\n\u2022 Adjustable height for standard under-counter installs\n\n\u2b50 FEATURES\n\u2022 Hidden top controls for a clean front\n\u2022 PrintShield fingerprint-resistant stainless\n\u2022 Stainless steel tub\n\n\ud83d\udcb2 Lowe's price: $559 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "KitchenAid 24\" Top-Control Built-In Dishwasher \u2013 PrintShield Stainless",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
@@ -168,11 +166,10 @@
     "retail": {
      "retail_price": 559.3,
      "store": "Lowe's",
-     "note": "Lowe's regular price $559.30.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "whirlpool-fridge-1",
@@ -180,33 +177,33 @@
    "cost": 132.67,
    "price": 400,
    "result": {
-    "item_name": "Whirlpool 14.3 cu ft Counter-Depth Top-Freezer Refrigerator (28.5\" wide)",
+    "item_name": "Whirlpool 14.3 cu ft Top-Freezer Refrigerator \u2013 28\" Wide",
     "confidence": "high",
     "price_fair": 400,
     "price_quick": 325,
     "price_high": 475,
     "price_reason": "Lowe's regular price is $719. New-in-box items like this usually sell locally for about 56% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Whirlpool 14.3 cu ft counter depth top freezer",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Whirlpool WRT134TFDW",
     "fb_title": "Whirlpool 14.3 cu ft Top-Freezer Fridge \u2013 NEW",
-    "fb_description": "Brand new Whirlpool 14.3 cu ft Counter-Depth Top-Freezer Refrigerator (28.5\" wide).\n\n\u2022 14.3 cu ft, counter-depth\n\u2022 Only 28.5\" wide \u2013 great for small kitchens/apartments\n\u2022 Brand new\n\nRetails for $719 at Lowe's \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "Whirlpool 14.3 cu ft Counter-Depth Top-Freezer Refrigerator (28.5\" wide)",
+    "fb_description": "Brand new Whirlpool 14.3 cu ft Top-Freezer Refrigerator \u2013 28\" Wide \u2014 never used or installed.\nModel: WRT134TFDW\n\n\ud83d\udccf SIZE\n\u2022 28\" W x 62 3/8\" H (to top of cabinet)\n\u2022 29 7/8\" deep with doors closed (25 1/4\" without doors)\n\u2022 Needs about 55 3/4\" of depth with the door open\n\n\u2b50 FEATURES\n\u2022 14.3 cu ft total (10.46 cu ft fridge)\n\u2022 Narrow 28\" width \u2013 great for apartments, rentals, garages or small kitchens\n\u2022 Reversible door\n\n\ud83d\udcb2 Lowe's price: $719 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Whirlpool 14.3 cu ft Top-Freezer Refrigerator \u2013 28\" Wide",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Whirlpool",
+     "Model": "WRT134TFDW",
      "Type": "Top-Freezer Refrigerator",
      "Capacity": "14.3 cu ft",
-     "Width": "28.5 in"
+     "Width": "28 in"
     },
     "retail": {
      "retail_price": 719,
      "store": "Lowe's",
-     "note": "Lowe's regular price $719.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "dover-vanity-1",
@@ -214,21 +211,22 @@
    "cost": 106.95,
    "price": 325,
    "result": {
-    "item_name": "Project Source Dover 60\" Light Gray Double-Sink Bathroom Vanity",
+    "item_name": "Project Source Dover 60\" Light Gray Double-Sink Vanity with Cultured Marble Top",
     "confidence": "high",
     "price_fair": 325,
     "price_quick": 275,
     "price_high": 400,
     "price_reason": "Lowe's regular price is $629. New-in-box items like this usually sell locally for about 52% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Project Source Dover 60 double vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Project Source Dover 60 light gray double sink vanity",
     "fb_title": "60\" Double Sink Bathroom Vanity, Light Gray \u2013 NEW",
-    "fb_description": "Brand new Project Source Dover 60\" Light Gray Double-Sink Bathroom Vanity.\n\n\u2022 Project Source Dover, 60\" wide\n\u2022 Double sink with top\n\u2022 Light gray finish\n\u2022 Brand new in box\n\nRetails for $629 at Lowe's \u2014 yours for a fraction.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "Project Source Dover 60\" Light Gray Double-Sink Bathroom Vanity",
+    "fb_description": "Brand new Project Source Dover 60\" Light Gray Double-Sink Vanity with Cultured Marble Top \u2014 never used or installed.\nModel: Dover LWW022760P2 series (light gray)\n\n\ud83d\udccf SIZE\n\u2022 60.5\" W x 18.75\" D x 32.89\" H, including the top\n\n\u2b50 FEATURES\n\u2022 Two sinks in a white cultured marble top\n\u2022 4 doors, brushed nickel hardware\n\u2022 Comes fully assembled \u2013 no building required\n\n\ud83d\udcb2 Lowe's price: $629 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Project Source Dover 60\" Light Gray Double-Sink Vanity with Cultured Marble Top",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Project Source",
+     "Collection": "Dover",
      "Type": "Bathroom Vanity",
      "Width": "60 in",
      "Sinks": "Double"
@@ -236,11 +234,10 @@
     "retail": {
      "retail_price": 629,
      "store": "Lowe's",
-     "note": "Lowe's regular price $629.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "sandbanks-vanity-1",
@@ -248,33 +245,34 @@
    "cost": 104.22,
    "price": 175,
    "result": {
-    "item_name": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Sink",
+    "item_name": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Undermount Sink",
     "confidence": "high",
     "price_fair": 175,
     "price_quick": 150,
     "price_high": 210,
     "price_reason": "Lowe's regular price is $324. New-in-box items like this usually sell locally for about 54% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "allen roth sandbanks 30 vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "allen roth Sandbanks L23011-VS30-GE",
     "fb_title": "allen + roth 30\" Bathroom Vanity w/ Sink, Greige \u2013 NEW",
-    "fb_description": "Brand new allen + roth Sandbanks 30\" Flaxen Greige Vanity with Sink.\n\n\u2022 Sandbanks 30\" vanity with undermount sink & top\n\u2022 Flaxen greige finish\n\u2022 Brand new in box\n\nRetails for $324 at Lowe's \u2014 yours for a fraction.\nI have 2 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Sink",
+    "fb_description": "Brand new allen + roth Sandbanks 30\" Flaxen Greige Vanity with Undermount Sink \u2014 never used or installed.\nModel: L23011-VS30-GE\n\n\ud83d\udccf SIZE\n\u2022 30\" wide single-sink vanity\n\n\u2b50 FEATURES\n\u2022 White engineered stone top with an undermount vitreous china sink\n\u2022 Widespread (3-hole) faucet drilling\n\u2022 2 doors, matte gold hardware\n\u2022 Flaxen greige finish\n\u2022 Comes fully assembled\n\n\ud83d\udcb2 Lowe's price: $324 \u2014 yours for a fraction.\n\ud83d\udce6 I have 2 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Undermount Sink",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "allen + roth",
+     "Collection": "Sandbanks",
+     "Model": "L23011-VS30-GE",
      "Type": "Bathroom Vanity",
      "Width": "30 in",
-     "Color": "Greige"
+     "Color": "Flaxen Greige"
     },
     "retail": {
      "retail_price": 323.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $323.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "sandbanks-vanity-2",
@@ -282,33 +280,34 @@
    "cost": 104.22,
    "price": 175,
    "result": {
-    "item_name": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Sink",
+    "item_name": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Undermount Sink",
     "confidence": "high",
     "price_fair": 175,
     "price_quick": 150,
     "price_high": 210,
     "price_reason": "Lowe's regular price is $324. New-in-box items like this usually sell locally for about 54% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "allen roth sandbanks 30 vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "allen roth Sandbanks L23011-VS30-GE",
     "fb_title": "allen + roth 30\" Bathroom Vanity w/ Sink, Greige \u2013 NEW",
-    "fb_description": "Brand new allen + roth Sandbanks 30\" Flaxen Greige Vanity with Sink.\n\n\u2022 Sandbanks 30\" vanity with undermount sink & top\n\u2022 Flaxen greige finish\n\u2022 Brand new in box\n\nRetails for $324 at Lowe's \u2014 yours for a fraction.\nI have 2 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Sink",
+    "fb_description": "Brand new allen + roth Sandbanks 30\" Flaxen Greige Vanity with Undermount Sink \u2014 never used or installed.\nModel: L23011-VS30-GE\n\n\ud83d\udccf SIZE\n\u2022 30\" wide single-sink vanity\n\n\u2b50 FEATURES\n\u2022 White engineered stone top with an undermount vitreous china sink\n\u2022 Widespread (3-hole) faucet drilling\n\u2022 2 doors, matte gold hardware\n\u2022 Flaxen greige finish\n\u2022 Comes fully assembled\n\n\ud83d\udcb2 Lowe's price: $324 \u2014 yours for a fraction.\n\ud83d\udce6 I have 2 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "allen + roth Sandbanks 30\" Flaxen Greige Vanity with Undermount Sink",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "allen + roth",
+     "Collection": "Sandbanks",
+     "Model": "L23011-VS30-GE",
      "Type": "Bathroom Vanity",
      "Width": "30 in",
-     "Color": "Greige"
+     "Color": "Flaxen Greige"
     },
     "retail": {
      "retail_price": 323.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $323.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "canterbury-vanity-1",
@@ -316,21 +315,23 @@
    "cost": 80.05,
    "price": 190,
    "result": {
-    "item_name": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "item_name": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "confidence": "high",
     "price_fair": 190,
     "price_quick": 160,
     "price_high": 225,
     "price_reason": "Lowe's regular price is $379. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "allen roth canterbury 30 white vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "allen roth Canterbury 1227VA-30-201",
     "fb_title": "allen + roth 30\" White Bathroom Vanity w/ Sink \u2013 NEW",
-    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Sink.\n\n\u2022 Canterbury 30\" vanity with undermount sink & top\n\u2022 Classic white finish\n\u2022 Brand new in box\n\nRetails for $379 at Lowe's \u2014 yours for a fraction.\nI have 4 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top \u2014 never used or installed.\nModel: 1227VA-30-201\n\n\ud83d\udccf SIZE\n\u2022 30\" W x 22\" D x 35\" H\n\n\u2b50 FEATURES\n\u2022 Carrara engineered marble top with an undermount sink\n\u2022 Classic white finish\n\u2022 Comes fully assembled\n\n\ud83d\udcb2 Lowe's price: $379 \u2014 yours for a fraction.\n\ud83d\udce6 I have 4 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "allen + roth",
+     "Collection": "Canterbury",
+     "Model": "1227VA-30-201",
      "Type": "Bathroom Vanity",
      "Width": "30 in",
      "Color": "White"
@@ -338,11 +339,10 @@
     "retail": {
      "retail_price": 379,
      "store": "Lowe's",
-     "note": "Lowe's regular price $379.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "canterbury-vanity-2",
@@ -350,21 +350,23 @@
    "cost": 80.05,
    "price": 190,
    "result": {
-    "item_name": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "item_name": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "confidence": "high",
     "price_fair": 190,
     "price_quick": 160,
     "price_high": 225,
     "price_reason": "Lowe's regular price is $379. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "allen roth canterbury 30 white vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "allen roth Canterbury 1227VA-30-201",
     "fb_title": "allen + roth 30\" White Bathroom Vanity w/ Sink \u2013 NEW",
-    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Sink.\n\n\u2022 Canterbury 30\" vanity with undermount sink & top\n\u2022 Classic white finish\n\u2022 Brand new in box\n\nRetails for $379 at Lowe's \u2014 yours for a fraction.\nI have 4 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top \u2014 never used or installed.\nModel: 1227VA-30-201\n\n\ud83d\udccf SIZE\n\u2022 30\" W x 22\" D x 35\" H\n\n\u2b50 FEATURES\n\u2022 Carrara engineered marble top with an undermount sink\n\u2022 Classic white finish\n\u2022 Comes fully assembled\n\n\ud83d\udcb2 Lowe's price: $379 \u2014 yours for a fraction.\n\ud83d\udce6 I have 4 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "allen + roth",
+     "Collection": "Canterbury",
+     "Model": "1227VA-30-201",
      "Type": "Bathroom Vanity",
      "Width": "30 in",
      "Color": "White"
@@ -372,11 +374,10 @@
     "retail": {
      "retail_price": 379,
      "store": "Lowe's",
-     "note": "Lowe's regular price $379.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "canterbury-vanity-3",
@@ -384,21 +385,23 @@
    "cost": 80.05,
    "price": 190,
    "result": {
-    "item_name": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "item_name": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "confidence": "high",
     "price_fair": 190,
     "price_quick": 160,
     "price_high": 225,
     "price_reason": "Lowe's regular price is $379. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "allen roth canterbury 30 white vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "allen roth Canterbury 1227VA-30-201",
     "fb_title": "allen + roth 30\" White Bathroom Vanity w/ Sink \u2013 NEW",
-    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Sink.\n\n\u2022 Canterbury 30\" vanity with undermount sink & top\n\u2022 Classic white finish\n\u2022 Brand new in box\n\nRetails for $379 at Lowe's \u2014 yours for a fraction.\nI have 4 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top \u2014 never used or installed.\nModel: 1227VA-30-201\n\n\ud83d\udccf SIZE\n\u2022 30\" W x 22\" D x 35\" H\n\n\u2b50 FEATURES\n\u2022 Carrara engineered marble top with an undermount sink\n\u2022 Classic white finish\n\u2022 Comes fully assembled\n\n\ud83d\udcb2 Lowe's price: $379 \u2014 yours for a fraction.\n\ud83d\udce6 I have 4 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "allen + roth",
+     "Collection": "Canterbury",
+     "Model": "1227VA-30-201",
      "Type": "Bathroom Vanity",
      "Width": "30 in",
      "Color": "White"
@@ -406,11 +409,10 @@
     "retail": {
      "retail_price": 379,
      "store": "Lowe's",
-     "note": "Lowe's regular price $379.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "canterbury-vanity-4",
@@ -418,21 +420,23 @@
    "cost": 80.05,
    "price": 190,
    "result": {
-    "item_name": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "item_name": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "confidence": "high",
     "price_fair": 190,
     "price_quick": 160,
     "price_high": 225,
     "price_reason": "Lowe's regular price is $379. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "allen roth canterbury 30 white vanity",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "allen roth Canterbury 1227VA-30-201",
     "fb_title": "allen + roth 30\" White Bathroom Vanity w/ Sink \u2013 NEW",
-    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Sink.\n\n\u2022 Canterbury 30\" vanity with undermount sink & top\n\u2022 Classic white finish\n\u2022 Brand new in box\n\nRetails for $379 at Lowe's \u2014 yours for a fraction.\nI have 4 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Sink",
+    "fb_description": "Brand new allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top \u2014 never used or installed.\nModel: 1227VA-30-201\n\n\ud83d\udccf SIZE\n\u2022 30\" W x 22\" D x 35\" H\n\n\u2b50 FEATURES\n\u2022 Carrara engineered marble top with an undermount sink\n\u2022 Classic white finish\n\u2022 Comes fully assembled\n\n\ud83d\udcb2 Lowe's price: $379 \u2014 yours for a fraction.\n\ud83d\udce6 I have 4 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "allen + roth Canterbury 30\" White Vanity with Carrara Engineered Marble Top",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "allen + roth",
+     "Collection": "Canterbury",
+     "Model": "1227VA-30-201",
      "Type": "Bathroom Vanity",
      "Width": "30 in",
      "Color": "White"
@@ -440,11 +444,10 @@
     "retail": {
      "retail_price": 379,
      "store": "Lowe's",
-     "note": "Lowe's regular price $379.00.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "kohler-toilet-1",
@@ -452,34 +455,33 @@
    "cost": 49.04,
    "price": 110,
    "result": {
-    "item_name": "KOHLER Highline Elongated Chair-Height Toilet",
+    "item_name": "KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat",
     "confidence": "high",
     "price_fair": 110,
     "price_quick": 90,
     "price_high": 130,
     "price_reason": "Lowe's regular price is $191. New-in-box items like this usually sell locally for about 58% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Kohler Highline elongated chair height toilet",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Kohler Highline K-78276-0",
     "fb_title": "Kohler Highline Chair-Height Toilet \u2013 NEW",
-    "fb_description": "Brand new KOHLER Highline Elongated Chair-Height Toilet.\n\n\u2022 Elongated, chair height (comfort height)\n\u2022 12\" rough-in, WaterSense\n\u2022 White, brand new in box\n\nRetails for $191 at Lowe's \u2014 yours for a fraction.\nI have 3 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "KOHLER Highline Elongated Chair-Height Toilet",
+    "fb_description": "Brand new KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat \u2014 never used or installed.\nModel: K-78276-0\n\n\ud83d\udccf SIZE\n\u2022 12\" rough-in (the most common size \u2013 measure from the wall to the floor bolts)\n\u2022 Elongated bowl, chair (comfort) height\n\n\u2b50 FEATURES\n\u2022 2-piece, white\n\u2022 1.28 gallons per flush, WaterSense\n\u2022 Soft-close seat included\n\u2022 ADA compliant\n\n\ud83d\udcb2 Lowe's price: $191 \u2014 yours for a fraction.\n\ud83d\udce6 I have 3 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "KOHLER",
+     "Model": "K-78276-0",
      "Type": "Two-Piece Toilet",
      "Bowl": "Elongated",
-     "Height": "Chair height",
      "Rough-In": "12 in"
     },
     "retail": {
      "retail_price": 191.17,
      "store": "Lowe's",
-     "note": "Lowe's regular price $191.17.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "kohler-toilet-2",
@@ -487,34 +489,33 @@
    "cost": 49.04,
    "price": 110,
    "result": {
-    "item_name": "KOHLER Highline Elongated Chair-Height Toilet",
+    "item_name": "KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat",
     "confidence": "high",
     "price_fair": 110,
     "price_quick": 90,
     "price_high": 130,
     "price_reason": "Lowe's regular price is $191. New-in-box items like this usually sell locally for about 58% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Kohler Highline elongated chair height toilet",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Kohler Highline K-78276-0",
     "fb_title": "Kohler Highline Chair-Height Toilet \u2013 NEW",
-    "fb_description": "Brand new KOHLER Highline Elongated Chair-Height Toilet.\n\n\u2022 Elongated, chair height (comfort height)\n\u2022 12\" rough-in, WaterSense\n\u2022 White, brand new in box\n\nRetails for $191 at Lowe's \u2014 yours for a fraction.\nI have 3 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "KOHLER Highline Elongated Chair-Height Toilet",
+    "fb_description": "Brand new KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat \u2014 never used or installed.\nModel: K-78276-0\n\n\ud83d\udccf SIZE\n\u2022 12\" rough-in (the most common size \u2013 measure from the wall to the floor bolts)\n\u2022 Elongated bowl, chair (comfort) height\n\n\u2b50 FEATURES\n\u2022 2-piece, white\n\u2022 1.28 gallons per flush, WaterSense\n\u2022 Soft-close seat included\n\u2022 ADA compliant\n\n\ud83d\udcb2 Lowe's price: $191 \u2014 yours for a fraction.\n\ud83d\udce6 I have 3 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "KOHLER",
+     "Model": "K-78276-0",
      "Type": "Two-Piece Toilet",
      "Bowl": "Elongated",
-     "Height": "Chair height",
      "Rough-In": "12 in"
     },
     "retail": {
      "retail_price": 191.17,
      "store": "Lowe's",
-     "note": "Lowe's regular price $191.17.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "kohler-toilet-3",
@@ -522,57 +523,56 @@
    "cost": 49.04,
    "price": 110,
    "result": {
-    "item_name": "KOHLER Highline Elongated Chair-Height Toilet",
+    "item_name": "KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat",
     "confidence": "high",
     "price_fair": 110,
     "price_quick": 90,
     "price_high": 130,
     "price_reason": "Lowe's regular price is $191. New-in-box items like this usually sell locally for about 58% of that.",
-    "check_this": "Big item \u2013 Facebook local pickup only.",
-    "search_query": "Kohler Highline elongated chair height toilet",
+    "check_this": "Big item \u2013 Facebook local listing.",
+    "search_query": "Kohler Highline K-78276-0",
     "fb_title": "Kohler Highline Chair-Height Toilet \u2013 NEW",
-    "fb_description": "Brand new KOHLER Highline Elongated Chair-Height Toilet.\n\n\u2022 Elongated, chair height (comfort height)\n\u2022 12\" rough-in, WaterSense\n\u2022 White, brand new in box\n\nRetails for $191 at Lowe's \u2014 yours for a fraction.\nI have 3 available.\nPickup only in Loveland, bring help to load. Message me if interested!",
-    "ebay_title": "KOHLER Highline Elongated Chair-Height Toilet",
+    "fb_description": "Brand new KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat \u2014 never used or installed.\nModel: K-78276-0\n\n\ud83d\udccf SIZE\n\u2022 12\" rough-in (the most common size \u2013 measure from the wall to the floor bolts)\n\u2022 Elongated bowl, chair (comfort) height\n\n\u2b50 FEATURES\n\u2022 2-piece, white\n\u2022 1.28 gallons per flush, WaterSense\n\u2022 Soft-close seat included\n\u2022 ADA compliant\n\n\ud83d\udcb2 Lowe's price: $191 \u2014 yours for a fraction.\n\ud83d\udce6 I have 3 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "KOHLER Highline Elongated Chair-Height Toilet with Soft-Close Seat",
     "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "KOHLER",
+     "Model": "K-78276-0",
      "Type": "Two-Piece Toilet",
      "Bowl": "Elongated",
-     "Height": "Chair height",
      "Rough-In": "12 in"
     },
     "retail": {
      "retail_price": 191.17,
      "store": "Lowe's",
-     "note": "Lowe's regular price $191.17.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": false
+   }
   },
   {
    "key": "insinkerator-1",
-   "title": "InSinkErator Evolution 55ss 1 HP Disposal \u2013 NEW",
+   "title": "InSinkErator Evolution 55SS 1 HP Disposal \u2013 NEW",
    "cost": 55.99,
    "price": 190,
    "result": {
-    "item_name": "InSinkErator Evolution 55ss 1 HP Garbage Disposal",
+    "item_name": "InSinkErator Evolution 55SS 1 HP Garbage Disposal",
     "confidence": "high",
     "price_fair": 190,
     "price_quick": 160,
     "price_high": 230,
     "price_reason": "Lowe's regular price is $366. New-in-box items like this usually sell locally for about 52% of that.",
     "check_this": "",
-    "search_query": "InSinkErator Evolution 55ss",
-    "fb_title": "InSinkErator Evolution 55ss 1 HP Disposal \u2013 NEW",
-    "fb_description": "Brand new InSinkErator Evolution 55ss 1 HP Garbage Disposal.\n\n\u2022 Top-of-the-line 1 HP, quietest SoundSeal\n\u2022 Septic safe, continuous feed\n\u2022 Brand new in box\n\nRetails for $366 at Lowe's \u2014 yours for a fraction.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "InSinkErator Evolution 55ss 1 HP Garbage Disposal Continuous Feed Quiet NEW",
-    "ebay_description": "Brand new InSinkErator Evolution 55ss 1 HP Garbage Disposal.\n\nCondition: New \u2013 never used.\n\n- Top-of-the-line 1 HP, quietest SoundSeal\n- Septic safe, continuous feed\n- Brand new in box\n\nRetail $366. Ships fast and well packed.",
+    "search_query": "InSinkErator Evolution 55SS",
+    "fb_title": "InSinkErator Evolution 55SS 1 HP Disposal \u2013 NEW",
+    "fb_description": "Brand new InSinkErator Evolution 55SS 1 HP Garbage Disposal \u2014 never used or installed.\nModel: EVOLUTION 55SS\n\n\ud83d\udccf SIZE\n\u2022 12.25\" tall x 8.25\" wide \u2013 compact, fits under most sinks\n\n\u2b50 FEATURES\n\u2022 1 HP Dura-Drive induction motor\n\u2022 4-stage MultiGrind \u2013 their finest grind, helps prevent clogs\n\u2022 SoundSeal \u2013 their quietest disposal\n\u2022 Continuous feed, septic safe\n\u2022 Includes EZ Connect hardwire adapter (plug-in cord sold separately)\n\n\ud83d\udcb2 Lowe's price: $366 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "InSinkErator Evolution 55SS 1 HP Garbage Disposal Continuous Feed Quiet NEW",
+    "ebay_description": "Brand new InSinkErator Evolution 55SS 1 HP Garbage Disposal \u2014 never used or installed.\nModel: EVOLUTION 55SS\n\n\ud83d\udccf SIZE\n\u2022 12.25\" tall x 8.25\" wide \u2013 compact, fits under most sinks\n\n\u2b50 FEATURES\n\u2022 1 HP Dura-Drive induction motor\n\u2022 4-stage MultiGrind \u2013 their finest grind, helps prevent clogs\n\u2022 SoundSeal \u2013 their quietest disposal\n\u2022 Continuous feed, septic safe\n\u2022 Includes EZ Connect hardwire adapter (plug-in cord sold separately)\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "InSinkErator",
-     "Model": "Evolution 55ss",
+     "Model": "EVOLUTION 55SS",
      "Type": "Garbage Disposal",
      "Horsepower": "1 HP",
      "Feed Type": "Continuous"
@@ -580,11 +580,10 @@
     "retail": {
      "retail_price": 366.42,
      "store": "Lowe's",
-     "note": "Lowe's regular price $366.42.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "lg-microwave-1",
@@ -592,18 +591,18 @@
    "cost": 37.28,
    "price": 100,
    "result": {
-    "item_name": "LG 2.0 cu ft 1200W Inverter Countertop Microwave",
+    "item_name": "LG 2.0 cu ft 1200W Smart Inverter Countertop Microwave",
     "confidence": "high",
     "price_fair": 100,
     "price_quick": 85,
     "price_high": 120,
     "price_reason": "Lowe's regular price is $174. New-in-box items like this usually sell locally for about 57% of that.",
-    "check_this": "",
-    "search_query": "LG 2.0 cu ft inverter countertop microwave",
+    "check_this": "Add the model number from the box label to the listing. ",
+    "search_query": "LG 2.0 cu ft 1200W inverter countertop microwave",
     "fb_title": "LG 2.0 cu ft Inverter Microwave \u2013 NEW",
-    "fb_description": "Brand new LG 2.0 cu ft 1200W Inverter Countertop Microwave.\n\n\u2022 Large 2.0 cu ft, 1200 watts\n\u2022 Inverter technology for even cooking\n\u2022 Brand new in box\n\nRetails for $174 at Lowe's \u2014 yours for a fraction.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "LG 2.0 cu ft 1200W Inverter Countertop Microwave Black NEW",
-    "ebay_description": "Brand new LG 2.0 cu ft 1200W Inverter Countertop Microwave.\n\nCondition: New \u2013 never used.\n\n- Large 2.0 cu ft, 1200 watts\n- Inverter technology for even cooking\n- Brand new in box\n\nRetail $174. Ships fast and well packed.",
+    "fb_description": "Brand new LG 2.0 cu ft 1200W Smart Inverter Countertop Microwave \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 Full size \u2013 plan on about 24\" W x 14\" H x 20\" D of counter space\n\n\u2b50 FEATURES\n\u2022 2.0 cu ft with a 16\" turntable \u2013 fits big dishes\n\u2022 1200 watts, 10 power levels\n\u2022 Smart Inverter for even cooking and defrosting\n\u2022 Sensor cooking\n\n\ud83d\udcb2 Lowe's price: $174 \u2014 yours for a fraction.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "LG 2.0 cu ft 1200W Smart Inverter Countertop Microwave NEW",
+    "ebay_description": "Brand new LG 2.0 cu ft 1200W Smart Inverter Countertop Microwave \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 Full size \u2013 plan on about 24\" W x 14\" H x 20\" D of counter space\n\n\u2b50 FEATURES\n\u2022 2.0 cu ft with a 16\" turntable \u2013 fits big dishes\n\u2022 1200 watts, 10 power levels\n\u2022 Smart Inverter for even cooking and defrosting\n\u2022 Sensor cooking\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "LG",
@@ -614,176 +613,170 @@
     "retail": {
      "retail_price": 174.3,
      "store": "Lowe's",
-     "note": "Lowe's regular price $174.30.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "levoit-purifier-1",
-   "title": "Levoit Air Purifier \u2013 NEW in box (#1)",
+   "title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box (#1)",
    "cost": 28.87,
    "price": 50,
    "result": {
-    "item_name": "Levoit Plasma Pro 300-P Air Purifier",
+    "item_name": "Levoit PlasmaPro 300-P Air Purifier",
     "confidence": "high",
     "price_fair": 50,
     "price_quick": 40,
     "price_high": 60,
     "price_reason": "Lowe's regular price is $72. New-in-box items like this usually sell locally for about 70% of that.",
     "check_this": "",
-    "search_query": "Levoit Plasma Pro 300-P",
-    "fb_title": "Levoit Air Purifier \u2013 NEW in box",
-    "fb_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\n\u2022 Levoit Plasma Pro 300-P\n\u2022 3 speeds, ionic\n\u2022 Brand new in box\n\nRetails for $72 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "Levoit Plasma Pro 300-P Air Purifier 3-Speed Ionic White NEW",
-    "ebay_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\nCondition: New \u2013 never used.\n\n- Levoit Plasma Pro 300-P\n- 3 speeds, ionic\n- Brand new in box\n\nRetail $72. Ships fast and well packed.",
+    "search_query": "Levoit PlasmaPro 300-P",
+    "fb_title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box",
+    "fb_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\n\ud83d\udcb2 Lowe's price: $72 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Levoit PlasmaPro 300-P Air Purifier 3-Speed White NEW",
+    "ebay_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Levoit",
-     "Model": "Plasma Pro 300-P",
+     "Model": "PlasmaPro 300-P",
      "Type": "Air Purifier"
     },
     "retail": {
      "retail_price": 71.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $71.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "levoit-purifier-2",
-   "title": "Levoit Air Purifier \u2013 NEW in box (#2)",
+   "title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box (#2)",
    "cost": 28.87,
    "price": 50,
    "result": {
-    "item_name": "Levoit Plasma Pro 300-P Air Purifier",
+    "item_name": "Levoit PlasmaPro 300-P Air Purifier",
     "confidence": "high",
     "price_fair": 50,
     "price_quick": 40,
     "price_high": 60,
     "price_reason": "Lowe's regular price is $72. New-in-box items like this usually sell locally for about 70% of that.",
     "check_this": "",
-    "search_query": "Levoit Plasma Pro 300-P",
-    "fb_title": "Levoit Air Purifier \u2013 NEW in box",
-    "fb_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\n\u2022 Levoit Plasma Pro 300-P\n\u2022 3 speeds, ionic\n\u2022 Brand new in box\n\nRetails for $72 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "Levoit Plasma Pro 300-P Air Purifier 3-Speed Ionic White NEW",
-    "ebay_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\nCondition: New \u2013 never used.\n\n- Levoit Plasma Pro 300-P\n- 3 speeds, ionic\n- Brand new in box\n\nRetail $72. Ships fast and well packed.",
+    "search_query": "Levoit PlasmaPro 300-P",
+    "fb_title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box",
+    "fb_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\n\ud83d\udcb2 Lowe's price: $72 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Levoit PlasmaPro 300-P Air Purifier 3-Speed White NEW",
+    "ebay_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Levoit",
-     "Model": "Plasma Pro 300-P",
+     "Model": "PlasmaPro 300-P",
      "Type": "Air Purifier"
     },
     "retail": {
      "retail_price": 71.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $71.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "levoit-purifier-3",
-   "title": "Levoit Air Purifier \u2013 NEW in box (#3)",
+   "title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box (#3)",
    "cost": 28.87,
    "price": 50,
    "result": {
-    "item_name": "Levoit Plasma Pro 300-P Air Purifier",
+    "item_name": "Levoit PlasmaPro 300-P Air Purifier",
     "confidence": "high",
     "price_fair": 50,
     "price_quick": 40,
     "price_high": 60,
     "price_reason": "Lowe's regular price is $72. New-in-box items like this usually sell locally for about 70% of that.",
     "check_this": "",
-    "search_query": "Levoit Plasma Pro 300-P",
-    "fb_title": "Levoit Air Purifier \u2013 NEW in box",
-    "fb_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\n\u2022 Levoit Plasma Pro 300-P\n\u2022 3 speeds, ionic\n\u2022 Brand new in box\n\nRetails for $72 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "Levoit Plasma Pro 300-P Air Purifier 3-Speed Ionic White NEW",
-    "ebay_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\nCondition: New \u2013 never used.\n\n- Levoit Plasma Pro 300-P\n- 3 speeds, ionic\n- Brand new in box\n\nRetail $72. Ships fast and well packed.",
+    "search_query": "Levoit PlasmaPro 300-P",
+    "fb_title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box",
+    "fb_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\n\ud83d\udcb2 Lowe's price: $72 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Levoit PlasmaPro 300-P Air Purifier 3-Speed White NEW",
+    "ebay_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Levoit",
-     "Model": "Plasma Pro 300-P",
+     "Model": "PlasmaPro 300-P",
      "Type": "Air Purifier"
     },
     "retail": {
      "retail_price": 71.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $71.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "levoit-purifier-4",
-   "title": "Levoit Air Purifier \u2013 NEW in box (#4)",
+   "title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box (#4)",
    "cost": 28.87,
    "price": 50,
    "result": {
-    "item_name": "Levoit Plasma Pro 300-P Air Purifier",
+    "item_name": "Levoit PlasmaPro 300-P Air Purifier",
     "confidence": "high",
     "price_fair": 50,
     "price_quick": 40,
     "price_high": 60,
     "price_reason": "Lowe's regular price is $72. New-in-box items like this usually sell locally for about 70% of that.",
     "check_this": "",
-    "search_query": "Levoit Plasma Pro 300-P",
-    "fb_title": "Levoit Air Purifier \u2013 NEW in box",
-    "fb_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\n\u2022 Levoit Plasma Pro 300-P\n\u2022 3 speeds, ionic\n\u2022 Brand new in box\n\nRetails for $72 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "Levoit Plasma Pro 300-P Air Purifier 3-Speed Ionic White NEW",
-    "ebay_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\nCondition: New \u2013 never used.\n\n- Levoit Plasma Pro 300-P\n- 3 speeds, ionic\n- Brand new in box\n\nRetail $72. Ships fast and well packed.",
+    "search_query": "Levoit PlasmaPro 300-P",
+    "fb_title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box",
+    "fb_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\n\ud83d\udcb2 Lowe's price: $72 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Levoit PlasmaPro 300-P Air Purifier 3-Speed White NEW",
+    "ebay_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Levoit",
-     "Model": "Plasma Pro 300-P",
+     "Model": "PlasmaPro 300-P",
      "Type": "Air Purifier"
     },
     "retail": {
      "retail_price": 71.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $71.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "levoit-purifier-5",
-   "title": "Levoit Air Purifier \u2013 NEW in box (#5)",
+   "title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box (#5)",
    "cost": 28.87,
    "price": 50,
    "result": {
-    "item_name": "Levoit Plasma Pro 300-P Air Purifier",
+    "item_name": "Levoit PlasmaPro 300-P Air Purifier",
     "confidence": "high",
     "price_fair": 50,
     "price_quick": 40,
     "price_high": 60,
     "price_reason": "Lowe's regular price is $72. New-in-box items like this usually sell locally for about 70% of that.",
     "check_this": "",
-    "search_query": "Levoit Plasma Pro 300-P",
-    "fb_title": "Levoit Air Purifier \u2013 NEW in box",
-    "fb_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\n\u2022 Levoit Plasma Pro 300-P\n\u2022 3 speeds, ionic\n\u2022 Brand new in box\n\nRetails for $72 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
-    "ebay_title": "Levoit Plasma Pro 300-P Air Purifier 3-Speed Ionic White NEW",
-    "ebay_description": "Brand new Levoit Plasma Pro 300-P Air Purifier.\n\nCondition: New \u2013 never used.\n\n- Levoit Plasma Pro 300-P\n- 3 speeds, ionic\n- Brand new in box\n\nRetail $72. Ships fast and well packed.",
+    "search_query": "Levoit PlasmaPro 300-P",
+    "fb_title": "Levoit PlasmaPro Air Purifier \u2013 NEW in box",
+    "fb_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\n\ud83d\udcb2 Lowe's price: $72 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "Levoit PlasmaPro 300-P Air Purifier 3-Speed White NEW",
+    "ebay_description": "Brand new Levoit PlasmaPro 300-P Air Purifier \u2014 never used or installed.\nModel: PlasmaPro 300-P\n\n\ud83d\udccf SIZE\n\u2022 Compact tower \u2013 fits on a floor or table\n\n\u2b50 FEATURES\n\u2022 Rated for rooms up to 1,043 sq ft (1 air change per hour); works best in rooms around 220 sq ft\n\u2022 3 fan speeds\n\u2022 Optional plasma function you can turn on or off\n\u2022 Check-filter reminder light\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "Levoit",
-     "Model": "Plasma Pro 300-P",
+     "Model": "PlasmaPro 300-P",
      "Type": "Air Purifier"
     },
     "retail": {
      "retail_price": 71.92,
      "store": "Lowe's",
-     "note": "Lowe's regular price $71.92.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "first-alert-alarm-1",
@@ -791,18 +784,18 @@
    "cost": 16.04,
    "price": 45,
    "result": {
-    "item_name": "First Alert 10-Year Smoke & CO Combination Alarm",
+    "item_name": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm",
     "confidence": "high",
     "price_fair": 45,
     "price_quick": 38,
     "price_high": 55,
     "price_reason": "Lowe's regular price is $90. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "",
-    "search_query": "First Alert 10 year smoke carbon monoxide combo alarm",
+    "check_this": "Add the model number from the box label to the listing. ",
+    "search_query": "First Alert 10 year battery smoke carbon monoxide combination alarm",
     "fb_title": "First Alert 10-Year Smoke & CO Alarm \u2013 NEW",
-    "fb_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\n\u2022 2-in-1 smoke + carbon monoxide\n\u2022 10-year sealed battery \u2013 no battery changes\n\u2022 Photoelectric sensor\n\u2022 Brand new in package\n\nRetails for $90 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
+    "fb_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\n\ud83d\udcb2 Lowe's price: $90 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
     "ebay_title": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combo Alarm Photoelectric NE",
-    "ebay_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\nCondition: New \u2013 never used.\n\n- 2-in-1 smoke + carbon monoxide\n- 10-year sealed battery \u2013 no battery changes\n- Photoelectric sensor\n- Brand new in package\n\nRetail $90. Ships fast and well packed.",
+    "ebay_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "First Alert",
@@ -813,11 +806,10 @@
     "retail": {
      "retail_price": 89.97,
      "store": "Lowe's",
-     "note": "Lowe's regular price $89.97.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "first-alert-alarm-2",
@@ -825,18 +817,18 @@
    "cost": 16.04,
    "price": 45,
    "result": {
-    "item_name": "First Alert 10-Year Smoke & CO Combination Alarm",
+    "item_name": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm",
     "confidence": "high",
     "price_fair": 45,
     "price_quick": 38,
     "price_high": 55,
     "price_reason": "Lowe's regular price is $90. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "",
-    "search_query": "First Alert 10 year smoke carbon monoxide combo alarm",
+    "check_this": "Add the model number from the box label to the listing. ",
+    "search_query": "First Alert 10 year battery smoke carbon monoxide combination alarm",
     "fb_title": "First Alert 10-Year Smoke & CO Alarm \u2013 NEW",
-    "fb_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\n\u2022 2-in-1 smoke + carbon monoxide\n\u2022 10-year sealed battery \u2013 no battery changes\n\u2022 Photoelectric sensor\n\u2022 Brand new in package\n\nRetails for $90 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
+    "fb_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\n\ud83d\udcb2 Lowe's price: $90 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
     "ebay_title": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combo Alarm Photoelectric NE",
-    "ebay_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\nCondition: New \u2013 never used.\n\n- 2-in-1 smoke + carbon monoxide\n- 10-year sealed battery \u2013 no battery changes\n- Photoelectric sensor\n- Brand new in package\n\nRetail $90. Ships fast and well packed.",
+    "ebay_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "First Alert",
@@ -847,11 +839,10 @@
     "retail": {
      "retail_price": 89.97,
      "store": "Lowe's",
-     "note": "Lowe's regular price $89.97.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "first-alert-alarm-3",
@@ -859,18 +850,18 @@
    "cost": 16.04,
    "price": 45,
    "result": {
-    "item_name": "First Alert 10-Year Smoke & CO Combination Alarm",
+    "item_name": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm",
     "confidence": "high",
     "price_fair": 45,
     "price_quick": 38,
     "price_high": 55,
     "price_reason": "Lowe's regular price is $90. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "",
-    "search_query": "First Alert 10 year smoke carbon monoxide combo alarm",
+    "check_this": "Add the model number from the box label to the listing. ",
+    "search_query": "First Alert 10 year battery smoke carbon monoxide combination alarm",
     "fb_title": "First Alert 10-Year Smoke & CO Alarm \u2013 NEW",
-    "fb_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\n\u2022 2-in-1 smoke + carbon monoxide\n\u2022 10-year sealed battery \u2013 no battery changes\n\u2022 Photoelectric sensor\n\u2022 Brand new in package\n\nRetails for $90 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
+    "fb_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\n\ud83d\udcb2 Lowe's price: $90 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
     "ebay_title": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combo Alarm Photoelectric NE",
-    "ebay_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\nCondition: New \u2013 never used.\n\n- 2-in-1 smoke + carbon monoxide\n- 10-year sealed battery \u2013 no battery changes\n- Photoelectric sensor\n- Brand new in package\n\nRetail $90. Ships fast and well packed.",
+    "ebay_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "First Alert",
@@ -881,11 +872,10 @@
     "retail": {
      "retail_price": 89.97,
      "store": "Lowe's",
-     "note": "Lowe's regular price $89.97.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "first-alert-alarm-4",
@@ -893,18 +883,18 @@
    "cost": 16.04,
    "price": 45,
    "result": {
-    "item_name": "First Alert 10-Year Smoke & CO Combination Alarm",
+    "item_name": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm",
     "confidence": "high",
     "price_fair": 45,
     "price_quick": 38,
     "price_high": 55,
     "price_reason": "Lowe's regular price is $90. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "",
-    "search_query": "First Alert 10 year smoke carbon monoxide combo alarm",
+    "check_this": "Add the model number from the box label to the listing. ",
+    "search_query": "First Alert 10 year battery smoke carbon monoxide combination alarm",
     "fb_title": "First Alert 10-Year Smoke & CO Alarm \u2013 NEW",
-    "fb_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\n\u2022 2-in-1 smoke + carbon monoxide\n\u2022 10-year sealed battery \u2013 no battery changes\n\u2022 Photoelectric sensor\n\u2022 Brand new in package\n\nRetails for $90 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
+    "fb_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\n\ud83d\udcb2 Lowe's price: $90 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
     "ebay_title": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combo Alarm Photoelectric NE",
-    "ebay_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\nCondition: New \u2013 never used.\n\n- 2-in-1 smoke + carbon monoxide\n- 10-year sealed battery \u2013 no battery changes\n- Photoelectric sensor\n- Brand new in package\n\nRetail $90. Ships fast and well packed.",
+    "ebay_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "First Alert",
@@ -915,11 +905,10 @@
     "retail": {
      "retail_price": 89.97,
      "store": "Lowe's",
-     "note": "Lowe's regular price $89.97.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   },
   {
    "key": "first-alert-alarm-5",
@@ -927,18 +916,18 @@
    "cost": 16.04,
    "price": 45,
    "result": {
-    "item_name": "First Alert 10-Year Smoke & CO Combination Alarm",
+    "item_name": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm",
     "confidence": "high",
     "price_fair": 45,
     "price_quick": 38,
     "price_high": 55,
     "price_reason": "Lowe's regular price is $90. New-in-box items like this usually sell locally for about 50% of that.",
-    "check_this": "",
-    "search_query": "First Alert 10 year smoke carbon monoxide combo alarm",
+    "check_this": "Add the model number from the box label to the listing. ",
+    "search_query": "First Alert 10 year battery smoke carbon monoxide combination alarm",
     "fb_title": "First Alert 10-Year Smoke & CO Alarm \u2013 NEW",
-    "fb_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\n\u2022 2-in-1 smoke + carbon monoxide\n\u2022 10-year sealed battery \u2013 no battery changes\n\u2022 Photoelectric sensor\n\u2022 Brand new in package\n\nRetails for $90 at Lowe's \u2014 yours for a fraction.\nI have 5 available.\nPickup in Loveland. Message me if interested!",
+    "fb_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\n\ud83d\udcb2 Lowe's price: $90 \u2014 yours for a fraction.\n\ud83d\udce6 I have 5 available.\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
     "ebay_title": "First Alert 10-Year Battery Smoke & Carbon Monoxide Combo Alarm Photoelectric NE",
-    "ebay_description": "Brand new First Alert 10-Year Smoke & CO Combination Alarm.\n\nCondition: New \u2013 never used.\n\n- 2-in-1 smoke + carbon monoxide\n- 10-year sealed battery \u2013 no battery changes\n- Photoelectric sensor\n- Brand new in package\n\nRetail $90. Ships fast and well packed.",
+    "ebay_description": "Brand new First Alert 10-Year Battery Smoke & Carbon Monoxide Combination Alarm \u2014 never used or installed.\n\n\ud83d\udccf SIZE\n\u2022 About 5.7\" round x 1\" thick \u2013 mounts on a ceiling or wall\n\n\u2b50 FEATURES\n\u2022 2-in-1 smoke + carbon monoxide alarm\n\u2022 Sealed 10-year battery \u2013 no battery changes or low-battery chirps\n\u2022 Photoelectric smoke sensor (fewer nuisance alarms)\n\u2022 Test/silence button and end-of-life warning\n\nCondition: New.\n\nShips fast and packed well. Please check measurements before buying.",
     "ebay_category": "",
     "item_specifics": {
      "Brand": "First Alert",
@@ -949,11 +938,10 @@
     "retail": {
      "retail_price": 89.97,
      "store": "Lowe's",
-     "note": "Lowe's regular price $89.97.",
+     "note": "",
      "sources": []
     }
-   },
-   "ebay": true
+   }
   }
  ]
 }

@@ -296,6 +296,8 @@
     <label class="lbl">Your key</label>
     <input type="password" id="keyInput" placeholder="Paste key here" autocomplete="off">
     <p class="small">Your key stays only on this phone. <span id="keyPeek"></span></p>
+    <label class="lbl">Your selling info (added to every Facebook listing)</label>
+    <textarea id="footInput" style="min-height:110px"></textarea>
     <label class="lbl">Your city (helps local pricing)</label>
     <input type="text" id="cityInput" placeholder="e.g. Loveland, CO">
     <div style="height:14px"></div>
@@ -347,11 +349,13 @@
   function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
   /* ---------- setup ---------- */
+  const DEFAULT_FOOT = "✅ If you can see this listing, it's still available.\n💵 Cash, Venmo, Zelle or Cash App.\n🤝 Reasonable offers welcome.\n🚚 Pickup in Loveland, or delivery around Northern Colorado for a fee — just ask.";
   const cleanKey = v => String(v||'').replace(/[\s"'`]/g,'');
   function openSetup(first){
     $('keyInput').value = LS.get('lg_key','');
     const kk=LS.get('lg_key',''); $('keyPeek').textContent = kk ? `Saved key: ${kk.slice(0,4)}…${kk.slice(-4)} (${kk.length} characters)` : '';
     $('cityInput').value = LS.get('lg_city','');
+    $('footInput').value = LS.get('lg_foot', DEFAULT_FOOT);
     $('closeSetup').classList.toggle('hidden', !!first);
     const m = LS.get('lg_model',null);
     $('modelInfo').classList.toggle('hidden',!m);
@@ -364,7 +368,7 @@
     const k = cleanKey($('keyInput').value);
     if(!k){toast('Paste your key first');return}
     if(k!==LS.get('lg_key','')) LS.set('lg_model',null);
-    LS.set('lg_key',k); LS.set('lg_city',$('cityInput').value.trim());
+    LS.set('lg_key',k); LS.set('lg_city',$('cityInput').value.trim()); LS.set('lg_foot',$('footInput').value.trim());
     $('setup').classList.add('hidden'); toast('Saved! 🎉');
   };
   if(!LS.get('lg_key','')) openSetup(true);
@@ -590,9 +594,12 @@ Return ONLY JSON with these keys:
  "check_this": "anything the seller should double-check that changes the price (model number, missing parts, size). Empty string if nothing.",
  "search_query": "best eBay search words to find sold comps for this exact item",
  "fb_title": "Facebook title, under 60 characters, plain and clear",
- "fb_description": "Friendly Facebook Marketplace description, 3-6 short lines: what it is, condition, what's included, a line like 'Pickup in ${city.split(',')[0]}' and 'Message me if interested!'. No emojis overload (max 2). No price in the text.",
+ "model": "exact model number if you can read it or are confident, else empty string",
+ "dimensions": ["2-4 bullet strings with real measurements (W x H x D in inches), cutout or rough-in sizes, weight, power needs – only numbers you are confident about"],
+ "features": ["3-5 bullet strings: capacity, key features, what's included, finish/color"],
+ "fb_description": "Detailed Facebook Marketplace description that answers buyer questions up front. Format exactly: first line 'Brand new/Used <full name> — <condition>.', then 'Model: <model>' if known, then a blank line, '📏 SIZE' and the dimension bullets (• ), a blank line, '⭐ FEATURES' and the feature bullets, then a line with what it retails for new if known. Do NOT add payment, pickup or availability lines (the app adds those). No price for this item in the text.",
  "ebay_title": "eBay SEO title, max 80 characters, keyword-rich: brand model key specs condition",
- "ebay_description": "Clear eBay description: short intro, Condition section, What's included, and a line about fast shipping. Plain text with line breaks, no HTML.",
+ "ebay_description": "Detailed eBay description: intro line, Model, SIZE section with measurements, FEATURES, Condition, What's included, and a line about fast shipping. Plain text with line breaks, no HTML.",
  "ebay_category": "suggested eBay category path",
  "item_specifics": {"Brand": "...", "Model": "...", "...": "..."}
 }`;
@@ -694,7 +701,10 @@ Return ONLY JSON with these keys:
     $('pricePick').innerHTML = opts.map(([l,v],i)=>`<button data-v="${Math.round(v)}" class="${i===1?'on':''}"><b>${money(v)}</b>${l}</button>`).join('');
     $('pricePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{setPrice(+b.dataset.v);$('customPrice').value=''});
     $('fbTitle').value = r.fb_title||r.item_name||'';
-    $('fbDesc').value = r.fb_description||'';
+    const foot = LS.get('lg_foot', DEFAULT_FOOT);
+    let fbd = r.fb_description||'';
+    if(foot && !fbd.includes(foot.split('\n')[0])) fbd = fbd.trim()+'\n\n'+foot;
+    $('fbDesc').value = fbd;
     $('ebTitle').value = (r.ebay_title||r.item_name||'').slice(0,80);
     $('ebDesc').value = r.ebay_description||'';
     const sp = r.item_specifics||{};
@@ -1097,24 +1107,32 @@ Reply with ONLY JSON:
   }
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
   /* ---------- import a batch of items from a file (#import=name) ---------- */
-  (async()=>{
+  async function checkImport(){
     const m=location.hash.match(/^#import=([\w-]+)$/); if(!m) return;
     history.replaceState(null,'',location.pathname);
     try{
       const r=await fetch('imports/'+m[1]+'.json',{cache:'no-store'}); if(!r.ok) throw 0;
-      const data=await r.json(); const h=hist(); let added=0;
+      const data=await r.json(); const h=hist(); let added=0, updated=0;
       const specs = x=>(x.ebay_category?('Category: '+x.ebay_category+'\n'):'')+Object.entries(x.item_specifics||{}).map(([k,v])=>`${k}: ${v}`).join('\n');
       for(const it of data.items.slice().reverse()){
-        const id='imp-'+m[1]+'-'+it.key; if(h.some(x=>x.id===id)) continue;
-        const R=it.result;
+        const id='imp-'+m[1]+'-'+it.key; const R=it.result; const ver=data.version||1;
+        const ex=h.find(x=>x.id===id);
+        if(ex){
+          if((ex.importVersion||1)<ver){
+            Object.assign(ex,{result:{...R,price_fair:ex.result?.price_fair??R.price_fair},title:ex.title||it.title,fbTitle:R.fb_title,fbDesc:R.fb_description,
+              ebTitle:R.ebay_title,ebDesc:R.ebay_description,ebSpecs:specs(R),importVersion:ver}); updated++;
+          }
+          continue;
+        }
         h.unshift({id,date:Date.now(),thumb:'',result:R,posted:[],status:'open',title:it.title,price:it.price,cost:it.cost,
-          fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,ebSpecs:specs(R)});
+          fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,ebSpecs:specs(R),importVersion:data.version||1});
         added++;
       }
       saveHist(h); showView('hist');
-      toast(added?`Added ${added} items from ${data.name} ✓`:'Those items are already in the app');
+      toast(added?`Added ${added} items from ${data.name} ✓`:updated?`Updated ${updated} listings with more detail ✓`:'Those items are already up to date');
     }catch(e){ toast('Could not load that list'); }
-  })();
+  }
+  checkImport(); window.addEventListener('hashchange', checkImport);
 
   /* ---------- import a ready-made listing from a link (#add=...) ---------- */
   try{
