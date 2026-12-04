@@ -212,7 +212,9 @@
           <textarea id="ebDesc"></textarea></div>
         <div class="field"><div class="top"><span class="name">Item details</span><button class="copy" data-f="ebSpecs">Copy</button></div>
           <textarea id="ebSpecs" style="min-height:90px"></textarea></div>
-        <button class="post eb" id="postEb">🛒 Copy &amp; open eBay</button>
+        <button class="post eb" id="ebPostApi">🚀 Post to eBay automatically</button>
+        <p class="small hidden" id="ebLive" style="text-align:center;margin:8px 0 0"></p>
+        <button class="post eb" id="postEb" style="background:#fff;color:var(--ebay);border:2px solid var(--ebay);margin-top:10px">🛒 Copy &amp; open eBay instead</button>
       </div>
 
       <div id="bothBox" class="hidden">
@@ -302,10 +304,59 @@
     <input type="text" id="cityInput" placeholder="e.g. Loveland, CO">
     <div style="height:14px"></div>
     <button class="big" id="saveKey">Save</button>
+    <div style="border-top:1px solid var(--line);margin:18px 0 0;padding-top:14px">
+      <h3 style="margin:0 0 4px">🛒 eBay</h3>
+      <p class="small" id="ebayStatus" style="margin:0 0 8px">Not connected.</p>
+      <div id="ebayConnectBox">
+        <label class="lbl" style="margin-top:4px">Zip code items ship from</label>
+        <input type="text" id="ebayZip" inputmode="numeric" maxlength="5" placeholder="e.g. 80537">
+        <button class="big" id="ebayConnect" style="margin-top:10px;background:var(--ebay)">Connect eBay</button>
+      </div>
+      <div id="ebayOnBox" class="hidden">
+        <button class="big ghost" id="ebaySync">🔄 Check eBay sales now</button>
+        <button class="big ghost" id="ebayOff" style="margin-top:10px;color:#b0182b;background:#ffeef0">Disconnect eBay</button>
+      </div>
+    </div>
     <button class="big ghost" id="testBtn" style="margin-top:10px">🔌 Test connection</button>
     <p class="small hidden" id="testOut" style="text-align:center;margin:8px 0 0"></p>
     <button class="big ghost hidden" id="closeSetup" style="margin-top:10px">Close</button>
     <p class="small hidden" id="modelInfo" style="text-align:center"></p>
+  </div>
+</div>
+
+<!-- eBay post sheet -->
+<div class="sheet hidden" id="ebSheet" style="z-index:35">
+  <div class="panel">
+    <h2 style="margin:0 0 4px">🚀 Post to eBay</h2>
+    <p class="small" style="margin:0 0 8px" id="ebSheetTitle"></p>
+    <label class="lbl">Photos for eBay (first one is the main photo)</label>
+    <div class="thumbs" id="ebPhotos" style="margin-top:4px"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="big ghost" id="ebAddPhoto" style="padding:12px;font-size:15px">📷 Add photos</button>
+      <button class="big ghost" id="ebStorePhoto" style="padding:12px;font-size:15px">🔍 Store photo</button>
+    </div>
+    <input type="file" id="ebPhotoInput" accept="image/*" multiple class="hidden">
+    <div class="row" style="margin-top:4px">
+      <div><label class="lbl">Price $</label><input type="number" id="ebSheetPrice" inputmode="decimal"></div>
+      <div><label class="lbl">Quantity</label><input type="number" id="ebQty" inputmode="numeric" min="1"></div>
+    </div>
+    <label class="lbl">Condition</label>
+    <div class="chips" id="ebCond">
+      <button class="chip on" data-v="NEW">New</button>
+      <button class="chip" data-v="NEW_OTHER">New (open box)</button>
+      <button class="chip" data-v="USED_EXCELLENT">Used</button>
+    </div>
+    <label class="lbl">Package for shipping (buyer pays — eBay calculates it)</label>
+    <div class="row">
+      <div><input type="number" id="ebLbs" inputmode="decimal" placeholder="lbs"><div class="small">Weight (lbs)</div></div>
+      <div><input type="number" id="ebL" inputmode="decimal" placeholder="L"><div class="small">Length"</div></div>
+      <div><input type="number" id="ebW" inputmode="decimal" placeholder="W"><div class="small">Width"</div></div>
+      <div><input type="number" id="ebH" inputmode="decimal" placeholder="H"><div class="small">Height"</div></div>
+    </div>
+    <div id="ebAspects"></div>
+    <p class="small" id="ebMsg" style="margin:12px 0 0"></p>
+    <button class="big" id="ebGo" style="margin-top:12px;background:var(--ebay)">🚀 Post it</button>
+    <button class="big ghost" id="ebClose" style="margin-top:10px">Close</button>
   </div>
 </div>
 
@@ -722,6 +773,7 @@ Return ONLY JSON with these keys:
     $('stockCard').classList.remove('hidden');
     setPrice(Math.round(r.price_fair), !isNew);
     if(isNew) saveToHistory();
+    setTimeout(showEbLive,0);
   }
 
   /* ---------- store (retail) price + photos, using Google Search ---------- */
@@ -866,6 +918,7 @@ Reply with ONLY JSON:
     if(!current) return;
     const h = hist(); const it = h.find(x=>x.id===current); if(!it) return;
     Object.assign(it, snapshot()); saveHist(h);
+    if(it.ebay?.offerId && +it.price!==+it.ebay.price) pushEbayPrice();
   }
   function markPosted(which){
     if(!current) return;
@@ -1094,6 +1147,165 @@ Reply with ONLY JSON:
       $('itemSheet').classList.add('hidden'); refresh(); toast('Added ✓');
     };
   };
+
+  /* ---------- eBay connection ---------- */
+  const ebayAuth = ()=>LS.get('lg_ebay',null);
+  async function ebayCall(action, payload={}){
+    const auth=ebayAuth(); if(!auth) throw new Error('Connect eBay first (⚙️ → Connect eBay).');
+    const r=await fetchT('/.netlify/functions/ebay',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,auth,...payload})},30000);
+    const j=await r.json().catch(()=>({error:'eBay helper error '+r.status}));
+    if(j.auth) LS.set('lg_ebay',j.auth);
+    if(j.error) throw new Error(j.error);
+    return j;
+  }
+  function drawEbayStatus(){
+    const on=!!ebayAuth();
+    $('ebayStatus').textContent = on ? '✅ Connected. Sales are checked each time you open the app.' : 'Not connected.';
+    $('ebayConnectBox').classList.toggle('hidden',on); $('ebayOnBox').classList.toggle('hidden',!on);
+    $('ebayZip').value=LS.get('lg_zip','');
+  }
+  $('ebayConnect').onclick=()=>{
+    const z=$('ebayZip').value.trim(); if(!/^\d{5}$/.test(z)){toast('Enter your 5-digit zip first');return}
+    LS.set('lg_zip',z); location.href='/.netlify/functions/ebay-auth';
+  };
+  $('ebayOff').onclick=()=>{ LS.set('lg_ebay',null); LS.set('lg_ebay_setup',null); drawEbayStatus(); toast('eBay disconnected'); };
+  $('ebaySync').onclick=()=>syncEbaySales(true);
+  $('gearBtn').addEventListener('click',drawEbayStatus);
+  function ebayHash(){
+    const m=location.hash.match(/^#ebay=(.+)$/), e=location.hash.match(/^#ebayerr=(.+)$/);
+    if(m){ try{ LS.set('lg_ebay',JSON.parse(atob(decodeURIComponent(m[1])))); toast('eBay connected ✓'); }catch(_){ toast('eBay connection failed'); } history.replaceState(null,'',location.pathname); }
+    if(e){ toast(decodeURIComponent(e[1])); history.replaceState(null,'',location.pathname); }
+  }
+  ebayHash(); window.addEventListener('hashchange', ebayHash);
+
+  async function ebaySetup(){
+    let st=LS.get('lg_ebay_setup',null); if(st) return st;
+    const city=(LS.get('lg_city','')||'Loveland, CO').split(',');
+    st=await ebayCall('setup',{zip:LS.get('lg_zip',''),city:(city[0]||'Loveland').trim(),state:(city[1]||'CO').trim().slice(0,2).toUpperCase()});
+    st={fulfillmentPolicyId:st.fulfillmentPolicyId,paymentPolicyId:st.paymentPolicyId,returnPolicyId:st.returnPolicyId,locationKey:st.locationKey};
+    LS.set('lg_ebay_setup',st); return st;
+  }
+
+  // items that are copies of the same product (e.g. 5 smoke alarms) share one eBay listing
+  const groupKey = x=>/^imp-/.test(x.id)? x.id.replace(/-\d+$/,'') : x.id;
+  const groupOpen = id=>{ const h=hist(); const it=h.find(x=>x.id===id); if(!it) return []; const g=groupKey(it); return h.filter(x=>groupKey(x)===g && x.status!=='sold'); };
+
+  /* post sheet */
+  let ebPics=[], ebExtraAspects={};
+  async function toDataUrl(blobOrFile){ return await shrink(blobOrFile,1600,.82); }
+  function drawEbPics(){
+    $('ebPhotos').innerHTML=ebPics.map((u,i)=>`<div class="thumb"><img src="${u}" alt=""><button data-i="${i}" aria-label="Remove">✕</button></div>`).join('') || '<p class="small" style="margin:0">No photos yet — add at least one.</p>';
+    $('ebPhotos').querySelectorAll('button').forEach(b=>b.onclick=()=>{ebPics.splice(+b.dataset.i,1);drawEbPics()});
+  }
+  $('ebAddPhoto').onclick=()=>$('ebPhotoInput').click();
+  $('ebPhotoInput').onchange=async e=>{ for(const f of [...e.target.files]){ if(ebPics.length>=8) break; try{ ebPics.push(await toDataUrl(f)); }catch(_){} } e.target.value=''; drawEbPics(); };
+  $('ebStorePhoto').onclick=()=>openPicker(result?.search_query||$('ebTitle').value, async blob=>{ ebPics.push(await toDataUrl(blob)); drawEbPics(); });
+  $('ebCond').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ $('ebCond').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); });
+  $('ebClose').onclick=()=>$('ebSheet').classList.add('hidden');
+
+  $('ebPostApi').onclick=async()=>{
+    if(!ebayAuth()){ openSetup(false); drawEbayStatus(); toast('Connect eBay first'); return; }
+    if(!current){ toast('Make the listing first'); return; }
+    ebPics=[]; ebExtraAspects={};
+    for(const p of photos){ try{ ebPics.push(p.file? await toDataUrl(p.file) : p.full); }catch(_){} }
+    ebPics=ebPics.filter(u=>u && u.length>30000);   // skip tiny thumbnails
+    drawEbPics();
+    const it=hist().find(x=>x.id===current)||{};
+    const open=groupOpen(current);
+    $('ebSheetTitle').textContent=$('ebTitle').value;
+    $('ebSheetPrice').value=$('ebPrice').value||chosenPrice;
+    $('ebQty').value=it.ebay?.qty || Math.max(1,open.length);
+    const pk=it.ebayPkg||{}; $('ebLbs').value=pk.lbs||''; $('ebL').value=pk.l||''; $('ebW').value=pk.w||''; $('ebH').value=pk.h||'';
+    $('ebAspects').innerHTML=''; $('ebMsg').textContent = it.ebay?.url ? 'Already on eBay — posting again updates that listing.' : '';
+    $('ebGo').disabled=false; $('ebGo').textContent=it.ebay?.url?'🔄 Update listing':'🚀 Post it';
+    $('ebSheet').classList.remove('hidden');
+  };
+
+  function aspectsNow(){
+    const a={}; ($('ebSpecs').value||'').split('\n').forEach(l=>{ const i=l.indexOf(':'); if(i>0){ const k=l.slice(0,i).trim(), v=l.slice(i+1).trim(); if(k && v && k.toLowerCase()!=='category') a[k]=v; } });
+    return {...a,...ebExtraAspects};
+  }
+
+  $('ebGo').onclick=async()=>{
+    const msg=t=>$('ebMsg').textContent=t;
+    // read any required-detail answers
+    $('ebAspects').querySelectorAll('[data-asp]').forEach(el=>{ if(el.value.trim()) ebExtraAspects[el.dataset.asp]=el.value.trim(); });
+    const pkg={lbs:+$('ebLbs').value,l:+$('ebL').value,w:+$('ebW').value,h:+$('ebH').value};
+    const price=+$('ebSheetPrice').value, qty=Math.max(1,parseInt($('ebQty').value)||1);
+    if(!ebPics.length) return msg('Add at least one photo.');
+    if(!(price>0)) return msg('Enter a price.');
+    if(!(pkg.lbs>0&&pkg.l>0&&pkg.w>0&&pkg.h>0)) return msg('Enter the box weight and size so eBay can figure shipping.');
+    const b=$('ebGo'); b.disabled=true;
+    try{
+      msg('Setting up your eBay account…'); const setup=await ebaySetup();
+      const urls=[];
+      for(let i=0;i<ebPics.length;i++){ msg(`Uploading photo ${i+1} of ${ebPics.length}…`); urls.push(ebPics[i].startsWith('http')?ebPics[i]:(await ebayCall('image',{image:ebPics[i]})).url); }
+      ebPics=urls;
+      msg('Creating your listing…');
+      const h0=hist(); const it0=h0.find(x=>x.id===current);
+      const sku=it0.ebay?.sku || groupKey(it0);
+      const condition=$('ebCond').querySelector('.on').dataset.v;
+      const r=await ebayCall('publish',{setup,sku,title:$('ebTitle').value,description:$('ebDesc').value,price,quantity:qty,condition,
+        aspects:aspectsNow(),images:urls,box:pkg,weightLbs:pkg.lbs,categoryHint:result?.search_query||$('ebTitle').value,
+        categoryId:it0.ebay?.categoryId});
+      if(r.needAspects){
+        msg(`eBay needs a few more details for "${r.category.name}":`);
+        $('ebAspects').innerHTML=r.needAspects.map(a=>`<label class="lbl">${esc(a.name)}</label>`+(a.values.length?
+          `<select data-asp="${esc(a.name)}" style="width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;font-size:16px"><option value="">Choose…</option>${a.values.map(v=>`<option>${esc(v)}</option>`).join('')}</select>`:
+          `<input type="text" data-asp="${esc(a.name)}">`)).join('');
+        b.disabled=false; b.textContent='🚀 Post it'; return;
+      }
+      const h=hist(); const g=groupKey(h.find(x=>x.id===current));
+      h.filter(x=>groupKey(x)===g).forEach(x=>{ x.ebay={sku:r.sku,offerId:r.offerId,listingId:r.listingId,url:r.url,qty,price,categoryId:r.category.id}; x.ebayPkg=pkg; if(!x.posted.includes('ebay')) x.posted.push('ebay'); });
+      saveHist(h);
+      $('ebSheet').classList.add('hidden'); showEbLive();
+      toast('Live on eBay! 🎉');
+    }catch(e){ msg('😕 '+e.message); }
+    finally{ b.disabled=false; if(b.textContent!=='🚀 Post it') b.textContent='🔄 Update listing'; }
+  };
+  function showEbLive(){
+    const it=current && hist().find(x=>x.id===current);
+    const el=$('ebLive');
+    if(it?.ebay?.url){ el.innerHTML=`✅ On eBay: <a href="${esc(it.ebay.url)}" target="_blank" rel="noopener" style="color:var(--ebay);font-weight:700">view listing</a> · $${esc(it.ebay.price)}`; el.classList.remove('hidden'); $('ebPostApi').textContent='🔄 Update eBay listing'; }
+    else { el.classList.add('hidden'); $('ebPostApi').textContent='🚀 Post to eBay automatically'; }
+  }
+
+  /* price changes → eBay */
+  let priceTimer=null;
+  function pushEbayPrice(){
+    clearTimeout(priceTimer);
+    priceTimer=setTimeout(async()=>{
+      const h=hist(); const it=current && h.find(x=>x.id===current);
+      if(!it?.ebay?.offerId || !ebayAuth() || +it.price===+it.ebay.price) return;
+      const open=groupOpen(it.id).length || 1;
+      try{ await ebayCall('price',{offerId:it.ebay.offerId,price:it.price,quantity:Math.min(it.ebay.qty||open,open)});
+        const h2=hist(); h2.filter(x=>x.ebay?.offerId===it.ebay.offerId).forEach(x=>x.ebay.price=it.price); saveHist(h2); showEbLive(); toast(`eBay price updated to ${money(it.price)} ✓`);
+      }catch(e){ toast('eBay price not updated: '+e.message); }
+    },1500);
+  }
+
+  /* eBay sales → mark sold */
+  async function syncEbaySales(manual){
+    if(!ebayAuth()) return;
+    if(!manual && Date.now()-LS.get('lg_ebay_synced',0)<10*60*1000) return;
+    try{
+      const r=await ebayCall('sales',{days:60}); LS.set('lg_ebay_synced',Date.now());
+      const seen=new Set(LS.get('lg_ebay_seen',[])); const h=hist(); let n=0, money$=0;
+      for(const li of r.lines){
+        if(seen.has(li.lineItemId)) continue;
+        const pool=h.filter(x=>x.ebay?.sku===li.sku && x.status!=='sold');
+        if(!pool.length){ continue; }
+        const each=li.quantity? li.total/li.quantity : li.total;
+        pool.slice(0,li.quantity||1).forEach(x=>{ x.status='sold'; x.soldFor=Math.round(each*100)/100; x.soldDate=Date.parse(li.date)||Date.now(); x.soldVia='eBay'; n++; money$+=each; });
+        h.filter(x=>x.ebay?.sku===li.sku).forEach(x=>x.ebay.qty=Math.max(0,(x.ebay.qty||1)-(li.quantity||1)));
+        seen.add(li.lineItemId);
+      }
+      saveHist(h); LS.set('lg_ebay_seen',[...seen].slice(-500));
+      if(n){ toast(`🎉 ${n} sold on eBay for ${money(money$)} — marked sold`); refresh(); }
+      else if(manual) toast('No new eBay sales');
+    }catch(e){ if(manual) toast(e.message); }
+  }
+  setTimeout(()=>syncEbaySales(false),1500);
 
   /* ---------- nav ---------- */
   function showView(v){
