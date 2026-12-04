@@ -1004,6 +1004,26 @@ Reply with ONLY JSON:
     window.scrollTo({top:0});
   }
   document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+  /* ---------- import a batch of items from a file (#import=name) ---------- */
+  (async()=>{
+    const m=location.hash.match(/^#import=([\w-]+)$/); if(!m) return;
+    history.replaceState(null,'',location.pathname);
+    try{
+      const r=await fetch('imports/'+m[1]+'.json',{cache:'no-store'}); if(!r.ok) throw 0;
+      const data=await r.json(); const h=hist(); let added=0;
+      const specs = x=>(x.ebay_category?('Category: '+x.ebay_category+'\n'):'')+Object.entries(x.item_specifics||{}).map(([k,v])=>`${k}: ${v}`).join('\n');
+      for(const it of data.items.slice().reverse()){
+        const id='imp-'+m[1]+'-'+it.key; if(h.some(x=>x.id===id)) continue;
+        const R=it.result;
+        h.unshift({id,date:Date.now(),thumb:'',result:R,posted:[],status:'open',title:it.title,price:it.price,cost:it.cost,
+          fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,ebSpecs:specs(R)});
+        added++;
+      }
+      saveHist(h); showView('hist');
+      toast(added?`Added ${added} items from ${data.name} ✓`:'Those items are already in the app');
+    }catch(e){ toast('Could not load that list'); }
+  })();
+
   /* ---------- import a ready-made listing from a link (#add=...) ---------- */
   try{
     const m=location.hash.match(/^#add=(.+)$/);
