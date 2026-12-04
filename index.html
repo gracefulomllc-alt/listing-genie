@@ -55,7 +55,7 @@
   .why{font-size:14px;color:var(--muted);background:#faf9ff;border-radius:12px;padding:10px 12px;margin-top:10px}
   .warn{font-size:14px;background:#fff7e0;border-radius:12px;padding:10px 12px;margin-top:10px}
   .tabs{display:flex;background:#efebff;border-radius:14px;padding:4px;margin-bottom:12px}
-  .tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:11px;font-size:16px;font-weight:700;color:var(--muted)}
+  .tabs button{flex:1;white-space:nowrap;border:0;background:transparent;padding:11px;border-radius:11px;font-size:16px;font-weight:700;color:var(--muted)}
   .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0002}
   .field{border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px}
   .field .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
@@ -232,9 +232,15 @@
   <!-- ============ HISTORY SCREEN ============ -->
   <section id="histView" class="hidden">
     <div class="stats">
-      <div><b id="stListed">0</b><small>LISTED</small></div>
+      <div><b id="stListed">0</b><small>ITEMS</small></div>
       <div><b id="stSold">0</b><small>SOLD</small></div>
       <div><b id="stMoney">$0</b><small>EARNED</small></div>
+    </div>
+    <div class="tabs" id="stageTabs" style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+      <button data-g="notlisted" class="on">Not listed <b id="cNot"></b></button>
+      <button data-g="listed">Listed <b id="cList"></b></button>
+      <button data-g="pending">Pending <b id="cPend"></b></button>
+      <button data-g="sold">Sold <b id="cSold"></b></button>
     </div>
     <div class="card" id="histList"></div>
   </section>
@@ -924,24 +930,46 @@ Reply with ONLY JSON:
     if(!current) return;
     const h=hist(); const it=h.find(x=>x.id===current); if(!it) return;
     if(!it.posted.includes(which)) it.posted.push(which);
+    if(!it.listedAt) it.listedAt=Date.now();
     Object.assign(it, snapshot()); saveHist(h);
   }
 
+  // stages: not listed → listed → pending (buyer lined up) → sold
+  const stageOf = x=> x.status==='sold'?'sold' : x.status==='pending'?'pending' : (x.listedAt||x.posted?.length)?'listed':'notlisted';
+  const ago = t=>{ if(!t) return ''; const d=Math.floor((Date.now()-t)/864e5); return d<=0?'today':d===1?'1 day ago':d+' days ago'; };
+  let stage='notlisted', stageChosen=false;
+  $('stageTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ stage=b.dataset.g; stageChosen=true; drawHist(); });
   function drawHist(){
     const h = hist();
+    h.forEach(x=>{ if(!x.listedAt && x.posted?.length) x.listedAt=x.date; });   // older items that were already posted
     const sold = h.filter(x=>x.status==='sold');
     $('stListed').textContent = h.length;
     $('stSold').textContent = sold.length;
     $('stMoney').textContent = money(sold.reduce((s,x)=>s+(+x.soldFor||0),0));
+    const groups={notlisted:[],listed:[],pending:[],sold:[]};
+    h.forEach(x=>groups[stageOf(x)].push(x));
+    const when={notlisted:x=>x.date, listed:x=>x.listedAt||x.date, pending:x=>x.pendingAt||x.listedAt||x.date, sold:x=>x.soldDate||x.date};
+    Object.keys(groups).forEach(k=>groups[k].sort((a,b)=>when[k](b)-when[k](a)));   // newest first
+    $('cNot').textContent=groups.notlisted.length; $('cList').textContent=groups.listed.length; $('cPend').textContent=groups.pending.length; $('cSold').textContent=groups.sold.length;
+    if(!stageChosen && !groups[stage].length){ stage=['notlisted','listed','pending','sold'].find(k=>groups[k].length)||'notlisted'; }
+    $('stageTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.g===stage));
+    const list=groups[stage];
     if(!h.length){$('histList').innerHTML='<p class="small" style="text-align:center;margin:20px 0">Nothing yet. Tap <b>Sell</b> to make your first listing!</p>';return}
-    $('histList').innerHTML = h.map(x=>`
+    if(!list.length){$('histList').innerHTML=`<p class="small" style="text-align:center;margin:20px 0">${{notlisted:'Everything is listed 👍',listed:'Nothing listed right now.',pending:'No buyers lined up yet.',sold:'No sales yet.'}[stage]}</p>`;return}
+    const badge={notlisted:'<span class="badge" style="background:#f1f0f5;color:var(--muted)">NOT LISTED</span>',listed:'<span class="badge open">LISTED</span>',pending:'<span class="badge" style="background:#fff4d6;color:#9a6a00">PENDING PICKUP</span>',sold:'<span class="badge sold">SOLD</span>'}[stage];
+    const line=x=>{
+      if(stage==='sold'){ const pr=profitOf(x); return 'Sold for '+money(x.soldFor)+(pr?' · <b style="color:'+(pr.profit>=0?'var(--good)':'#b0182b')+'">'+signed(pr.profit)+' profit</b>':'')+' · '+new Date(x.soldDate||x.date).toLocaleDateString()+(x.soldVia?' · '+x.soldVia:''); }
+      if(stage==='pending') return 'Asking '+money(x.price)+' · buyer lined up '+ago(x.pendingAt);
+      if(stage==='listed') return 'Asking '+money(x.price)+' · listed '+ago(x.listedAt);
+      return 'Asking '+money(x.price)+' · added '+new Date(x.date).toLocaleDateString();
+    };
+    $('histList').innerHTML = list.map(x=>`
       <div class="hist" data-id="${x.id}">
         ${x.thumb?`<img src="${x.thumb}" alt="" data-photo="${x.id}">`:`<div data-photo="${x.id}" style="width:62px;height:62px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:20px;flex:none;color:var(--brand);font-weight:700;text-align:center;line-height:1.1">📷<span style="font-size:10px">Add</span></div>`}
         <div class="info">
           <div class="t">${esc(x.title||'Item')}</div>
-          <div class="s">${x.status==='sold'?'Sold for '+money(x.soldFor)+(profitOf(x)?' · <b style="color:'+(profitOf(x).profit>=0?'var(--good)':'#b0182b')+'">'+signed(profitOf(x).profit)+' profit</b>':''):'Asking '+money(x.price)} · ${new Date(x.date).toLocaleDateString()}</div>
-          <div style="margin-top:4px">${x.status==='sold'?'<span class="badge sold">SOLD</span>':'<span class="badge open">FOR SALE</span>'}
-          ${x.posted.map(p=>`<span class="small"> · ${p==='fb'?'FB':'eBay'}</span>`).join('')}</div>
+          <div class="s">${line(x)}</div>
+          <div style="margin-top:4px">${badge}${(x.posted||[]).map(p=>`<span class="small"> · ${p==='fb'?'FB':'eBay'}</span>`).join('')}</div>
         </div>
         <span style="font-size:22px;color:var(--muted)">›</span>
       </div>`).join('');
@@ -1034,7 +1062,12 @@ Reply with ONLY JSON:
            ${pr?`<p style="margin:0 0 10px;font-weight:700;color:${pr.profit>=0?'var(--good)':'#b0182b'}">Profit ${pr.profit<0?'-':''}${money(Math.abs(pr.profit))} · ${pr.margin}% margin</p>`:''}
            <button class="big" id="saveCost">💾 Save</button>
            <button class="big ghost" id="unsell" style="margin-top:10px">Mark as not sold</button>`
-        : `<label class="lbl">Did it sell? How much did you get?</label>
+        : `${{notlisted:`<button class="big" id="stListedBtn" style="margin-top:14px">📢 Mark as listed</button>`,
+              listed:`<button class="big" id="stPendBtn" style="margin-top:14px;background:#e0a800">🤝 Buyer lined up (pending)</button>
+                      <button class="big ghost" id="stUnlistBtn" style="margin-top:10px">Mark as not listed</button>`,
+              pending:`<p style="margin:14px 0 0">🤝 Buyer lined up ${ago(it.pendingAt)}</p>
+                      <button class="big ghost" id="stBackBtn" style="margin-top:10px">Fell through – back to listed</button>`}[stageOf(it)]}
+           <label class="lbl">Did it sell? How much did you get?</label>
            <input type="number" id="soldAmt" inputmode="decimal" value="${it.price||''}">
            <div style="height:10px"></div><button class="big" id="markSold" style="background:var(--good)">💰 Mark as SOLD</button>
            <button class="big ghost" id="saveCost" style="margin-top:10px">💾 Just save what I paid</button>`}
@@ -1045,9 +1078,14 @@ Reply with ONLY JSON:
     const save = fn=>{const h=hist();const x=h.find(y=>y.id===id);
       const cv=$('costAmt').value.trim(); x.cost = cv===''?null:(+cv||0);
       fn(x,h);saveHist(h);$('itemSheet').classList.add('hidden');refresh()};
-    if($('markSold')) $('markSold').onclick=()=>save(x=>{x.status='sold';x.soldFor=+$('soldAmt').value||x.price||0;x.soldDate=Date.now();
-      const p=profitOf(x); toast(p?`Nice! You made ${money(p.profit)} 🎉`:'Nice sale! 🎉')});
-    if($('unsell')) $('unsell').onclick=()=>save(x=>{x.status='open';delete x.soldFor;delete x.soldDate});
+    if($('markSold')) $('markSold').onclick=()=>save(x=>{x.status='sold';x.soldFor=+$('soldAmt').value||x.price||0;x.soldDate=Date.now(); go('sold');
+      const p=profitOf(x); toast(p?(p.profit>=0?`Nice! You made ${money(p.profit)} 🎉`:`Sold – that one lost ${money(-p.profit)}`):'Nice sale! 🎉')});
+    if($('unsell')) $('unsell').onclick=()=>save(x=>{x.status='open';delete x.soldFor;delete x.soldDate;delete x.pendingAt});
+    const go=st=>{ stage=st; stageChosen=true; };
+    if($('stListedBtn')) $('stListedBtn').onclick=()=>save(x=>{x.listedAt=Date.now(); go('listed'); toast('Moved to Listed ✓')});
+    if($('stUnlistBtn')) $('stUnlistBtn').onclick=()=>save(x=>{delete x.listedAt; x.posted=[]; go('notlisted')});
+    if($('stPendBtn')) $('stPendBtn').onclick=()=>save(x=>{x.status='pending'; x.pendingAt=Date.now(); go('pending'); toast('Moved to Pending ✓')});
+    if($('stBackBtn')) $('stBackBtn').onclick=()=>save(x=>{x.status='open'; delete x.pendingAt; go('listed')});
     $('saveCost').onclick=()=>save(()=>toast('Saved ✓'));
     $('addPic').onclick=()=>pickItemPhoto(id, true);
     $('findPic').onclick=()=>openPicker((it.result?.search_query||it.title||'').replace(/\s*\(#\d+\)$/,''), async blob=>{
@@ -1256,7 +1294,7 @@ Reply with ONLY JSON:
         b.disabled=false; b.textContent='🚀 Post it'; return;
       }
       const h=hist(); const g=groupKey(h.find(x=>x.id===current));
-      h.filter(x=>groupKey(x)===g).forEach(x=>{ x.ebay={sku:r.sku,offerId:r.offerId,listingId:r.listingId,url:r.url,qty,price,categoryId:r.category.id}; x.ebayPkg=pkg; if(!x.posted.includes('ebay')) x.posted.push('ebay'); });
+      h.filter(x=>groupKey(x)===g).forEach(x=>{ x.ebay={sku:r.sku,offerId:r.offerId,listingId:r.listingId,url:r.url,qty,price,categoryId:r.category.id}; x.ebayPkg=pkg; if(!x.posted.includes('ebay')) x.posted.push('ebay'); if(!x.listedAt) x.listedAt=Date.now(); });
       saveHist(h);
       $('ebSheet').classList.add('hidden'); showEbLive();
       toast('Live on eBay! 🎉');
