@@ -113,6 +113,7 @@
       </div>
       <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
       <input type="file" id="libInput" accept="image/*" multiple class="hidden">
+      <input type="file" id="itemPhotoInput" accept="image/*" class="hidden">
       <div class="thumbs" id="thumbs"></div>
       <p class="small" id="photoHint" style="margin:10px 0 0">Tip: 2–4 photos work best (front, back, label or model number).</p>
 
@@ -855,7 +856,7 @@ Reply with ONLY JSON:
     if(!h.length){$('histList').innerHTML='<p class="small" style="text-align:center;margin:20px 0">Nothing yet. Tap <b>Sell</b> to make your first listing!</p>';return}
     $('histList').innerHTML = h.map(x=>`
       <div class="hist" data-id="${x.id}">
-        ${x.thumb?`<img src="${x.thumb}" alt="">`:'<div style="width:62px;height:62px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:28px;flex:none">📦</div>'}
+        ${x.thumb?`<img src="${x.thumb}" alt="" data-photo="${x.id}">`:`<div data-photo="${x.id}" style="width:62px;height:62px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:20px;flex:none;color:var(--brand);font-weight:700;text-align:center;line-height:1.1">📷<span style="font-size:10px">Add</span></div>`}
         <div class="info">
           <div class="t">${esc(x.title||'Item')}</div>
           <div class="s">${x.status==='sold'?'Sold for '+money(x.soldFor)+(profitOf(x)?' · <b style="color:'+(profitOf(x).profit>=0?'var(--good)':'#b0182b')+'">'+signed(profitOf(x).profit)+' profit</b>':''):'Asking '+money(x.price)} · ${new Date(x.date).toLocaleDateString()}</div>
@@ -864,17 +865,35 @@ Reply with ONLY JSON:
         </div>
         <span style="font-size:22px;color:var(--muted)">›</span>
       </div>`).join('');
-    $('histList').querySelectorAll('.hist').forEach(el=>el.onclick=()=>openItem(el.dataset.id));
+    $('histList').querySelectorAll('.hist').forEach(el=>el.onclick=e=>{
+      const ph=e.target.closest('[data-photo]'); if(ph){ pickItemPhoto(ph.dataset.photo); return; }
+      openItem(el.dataset.id);
+    });
   }
   const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+  let photoFor=null, reopenAfter=false;
+  function pickItemPhoto(id, fromSheet){ photoFor=id; reopenAfter=!!fromSheet; $('itemPhotoInput').click(); }
+  $('itemPhotoInput').onchange = async e=>{
+    const f=e.target.files[0]; e.target.value=''; if(!f||!photoFor) return;
+    try{
+      const thumb=await shrink(f,300,.72);
+      const h=hist(); const x=h.find(y=>y.id===photoFor); if(!x) return;
+      x.thumb=thumb; saveHist(h); refresh(); toast('Photo added ✓');
+      if(reopenAfter) openItem(photoFor);
+    }catch(err){ toast(err.message||'Could not use that photo'); }
+  };
   function openItem(id){
     const it = hist().find(x=>x.id===id); if(!it) return;
     const pr = profitOf(it);
     $('itemPanel').innerHTML = `
       <div style="display:flex;gap:12px;align-items:center">
-        ${it.thumb?`<img src="${it.thumb}" style="width:70px;height:70px;border-radius:12px;object-fit:cover">`:'<div style="width:70px;height:70px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:30px">📦</div>'}
+        ${it.thumb?`<img src="${it.thumb}" id="sheetPic" style="width:70px;height:70px;border-radius:12px;object-fit:cover">`:'<div id="sheetPic" style="width:70px;height:70px;border-radius:12px;background:#efebff;display:grid;place-items:center;font-size:30px">📷</div>'}
         <div><b>${esc(it.title)}</b><div class="small">${it.price?'Asking '+money(it.price):''}</div></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="big ghost" id="addPic" style="padding:12px;font-size:15px">📷 ${it.thumb?'Change':'Add'} photo</button>
+        <a class="link" id="findPic" target="_blank" rel="noopener" style="margin:0;padding:12px;font-size:15px" href="https://www.google.com/search?tbm=isch&q=${encodeURIComponent(it.result?.search_query||it.title||'')}">🔍 Store photo</a>
       </div>
       <label class="lbl">What you paid</label>
       <div class="row" style="align-items:center"><span style="flex:0 0 auto;font-weight:700">$</span>
@@ -899,6 +918,7 @@ Reply with ONLY JSON:
       const p=profitOf(x); toast(p?`Nice! You made ${money(p.profit)} 🎉`:'Nice sale! 🎉')});
     if($('unsell')) $('unsell').onclick=()=>save(x=>{x.status='open';delete x.soldFor;delete x.soldDate});
     $('saveCost').onclick=()=>save(()=>toast('Saved ✓'));
+    $('addPic').onclick=()=>pickItemPhoto(id, true);
     $('delItem').onclick=()=>{if(!confirmDel())return;const h=hist().filter(y=>y.id!==id);saveHist(h);$('itemSheet').classList.add('hidden');refresh()};
     $('closeItem').onclick=()=>$('itemSheet').classList.add('hidden');
     if($('reopen')) $('reopen').onclick=()=>{
