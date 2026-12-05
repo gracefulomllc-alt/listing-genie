@@ -1,0 +1,38 @@
+{
+ "name": "Bathroom vanity",
+ "version": 1,
+ "items": [
+  {
+   "key": "granite-vanity-30-1",
+   "title": "30\" Bathroom Vanity \u2013 Granite Top, Sink & 4 Drawers",
+   "cost": 0,
+   "price": 150,
+   "result": {
+    "item_name": "30\" Bathroom Vanity \u2013 Black Granite Top, Undermount Sink, 4 Drawers (Dark Cherry)",
+    "confidence": "high",
+    "price_fair": 150,
+    "price_quick": 120,
+    "price_high": 185,
+    "price_reason": "New 30\" vanities with granite tops usually cost $400\u2013$700. Used ones in good shape sell locally for about $120\u2013$185.",
+    "check_this": "Make sure your photos show the granite top and the inside of the drawers. Big item \u2013 Facebook local listing.",
+    "search_query": "30 inch bathroom vanity black granite top undermount sink",
+    "fb_title": "30\" Bathroom Vanity \u2013 Granite Top, Sink & 4 Drawers",
+    "fb_description": "Solid wood bathroom vanity with a black granite top and white undermount sink. Rich dark cherry finish, curved bow-front doors, and a 4-drawer side tower \u2014 lots of storage for a 30\" vanity.\n\n\ud83d\udccf SIZE\n\u2022 30\" wide x about 24\" deep (at the curved front) x about 36\" tall to the countertop\n\u2022 Sink is on the left, drawers on the right\n\u2022 Top is drilled for an 8\" widespread (3-hole) faucet\n\n\u2b50 FEATURES\n\u2022 Polished black granite countertop \u2013 in great shape\n\u2022 White oval undermount sink \u2013 in great shape\n\u2022 2 curved cabinet doors with open storage underneath\n\u2022 4 drawers with brushed brass T-bar pulls\n\u2022 Furniture-style legs\n\n\ud83d\udd0e CONDITION\n\u2022 Used, good condition\n\u2022 Faucet NOT included\n\u2022 The 2 cabinet doors need knobs or pulls (holes are already there)\n\u2022 Some light wear on the wood trim (see photos)\n\n\u2705 If you can see this listing, it's still available.\n\ud83d\udcb5 Cash, Venmo, Zelle or Cash App.\n\ud83e\udd1d Reasonable offers welcome.\n\ud83d\ude9a Pickup in Loveland, or delivery around Northern Colorado for a fee \u2014 just ask.",
+    "ebay_title": "30 in Bathroom Vanity Black Granite Top Undermount Sink 4 Drawers Local Pickup",
+    "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Type": "Bathroom Vanity",
+     "Width": "30 in",
+     "Depth": "24 in",
+     "Height": "36 in",
+     "Countertop": "Black Granite",
+     "Sink": "White Undermount",
+     "Faucet Holes": "3 (8 in widespread)",
+     "Color": "Dark Cherry",
+     "Condition": "Used"
+    }
+   }
+  }
+ ]
+}
