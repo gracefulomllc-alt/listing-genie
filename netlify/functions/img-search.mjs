@@ -36,7 +36,15 @@ export default async (req) => {
   if (!q) return json({ error: 'missing q' }, 400);
   const errors = [];
   for (const fn of [bing, ddg]) {
-    try { const images = await fn(q); if (images.length) return json({ q, images }); errors.push(fn.name + ': none'); }
+    try {
+      let images = await fn(q);
+      if (images.length) {
+        const lw = x => /lowes\.com/i.test(x.url + ' ' + x.source) ? 0 : 1;
+        images = images.map((x, i) => ({ ...x, i })).sort((a, b) => lw(a) - lw(b) || a.i - b.i);
+        return json({ q, images });
+      }
+      errors.push(fn.name + ': none');
+    }
     catch (e) { errors.push(fn.name + ': ' + e.message); }
   }
   return json({ q, images: [], errors }, 200);

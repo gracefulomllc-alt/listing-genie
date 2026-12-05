@@ -92,6 +92,13 @@
   .sheet{position:fixed;inset:0;background:#0007;z-index:30;display:flex;align-items:flex-end}
   .sheet .panel{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
   .small{font-size:14px;color:var(--muted)}
+  .qpics{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin:10px 0 6px}
+  .qpics img{width:92px;height:92px;object-fit:cover;border-radius:12px;background:#f3f1fb;flex:none}
+  .qrow{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+  .qrow .v{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qdesc{white-space:pre-wrap;font-size:14px;max-height:150px;overflow:auto;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+  .qmini{display:flex;gap:8px;margin-top:10px}
+  .qmini button{flex:1;border:0;background:#efebff;color:var(--brand);font-weight:700;border-radius:12px;padding:10px 4px;font-size:13px}
 </style>
 </head>
 <body>
@@ -406,7 +413,7 @@
   function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
   /* ---------- setup ---------- */
-  const DEFAULT_FOOT = "✅ If you can see this listing, it's still available.\n💵 Cash, Venmo, Zelle or Cash App.\n🤝 Reasonable offers welcome.\n🚚 Pickup in Loveland, or delivery around Northern Colorado for a fee — just ask.";
+  const DEFAULT_FOOT = "✅ Available if listed · 💵 Cash/Venmo/Zelle/Cash App · 🤝 Offers welcome · 🚚 Pickup in Loveland or delivery for a fee";
   const cleanKey = v => String(v||'').replace(/[\s"'`]/g,'');
   function openSetup(first){
     $('keyInput').value = LS.get('lg_key','');
@@ -975,8 +982,9 @@ Reply with ONLY JSON:
       </div>`).join('');
     $('histList').querySelectorAll('.hist').forEach(el=>el.onclick=e=>{
       const ph=e.target.closest('[data-photo]'); if(ph){ pickItemPhoto(ph.dataset.photo); return; }
-      openItem(el.dataset.id);
+      stage==='sold' ? openItem(el.dataset.id) : openQuick(el.dataset.id);
     });
+    autoThumbs(list);
   }
   const esc = s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -1106,6 +1114,139 @@ Reply with ONLY JSON:
     };
   }
   $('itemSheet').onclick = e=>{if(e.target.id==='itemSheet')$('itemSheet').classList.add('hidden')};
+
+  /* ---------- short descriptions ---------- */
+  const FOOT_SHORT = '✅ Available if listed · 💵 Cash/Venmo/Zelle/Cash App · 🤝 Offers welcome · 🚚 Pickup in Loveland or delivery for a fee';
+  function shortDesc(t){
+    if(!t) return '';
+    const lines=t.split('\n').map(l=>l.trim()).filter(Boolean).filter(l=>!/^(✅|💵|🤝|🚚)/.test(l));
+    const out=[]; let sec='head', n=0; const caps={size:2,features:3,condition:3,included:4,head:2};
+    for(const l of lines){
+      if(/^📏/.test(l)){sec='size';n=0;continue} if(/^⭐/.test(l)){sec='features';n=0;continue}
+      if(/^🔎/.test(l)){sec='condition';n=0;continue} if(/^(📦|🔪)/.test(l)){sec='included';n=0;continue}
+      if(/^💲/.test(l)){ out.push(l.replace(/ — .*$/,'').replace(/^💲\s*/,'💲 ')); continue; }
+      if(/^Model:/i.test(l)){ out.push(l); continue; }
+      if(/^📦 I have/.test(l)){ out.push(l); continue; }
+      if(n<(caps[sec]||2)){ out.push(sec==='head'? l : '• '+l.replace(/^•\s*/,'')); n++; }
+    }
+    return out.join('\n')+'\n\n'+FOOT_SHORT;
+  }
+
+  /* ---------- automatic store pictures ---------- */
+  let thumbBusy=0; const thumbQ=[];
+  function autoThumbs(list){
+    list.filter(x=>!x.thumb && !x.thumbTried).slice(0,12).forEach(x=>{ if(!thumbQ.includes(x.id)) thumbQ.push(x.id); });
+    pumpThumbs();
+  }
+  async function storePicsFor(id){
+    const h=hist(); const it=h.find(x=>x.id===id); if(!it) return [];
+    if(it.storePics?.length) return it.storePics;
+    const q=((it.result?.search_query||it.title||'')+' lowes').replace(/\s*\(#\d+\)/,'');
+    const r=await fetchT('/.netlify/functions/img-search?q='+encodeURIComponent(q),{},20000);
+    const j=await r.json(); const pics=(j.images||[]).slice(0,6).map(x=>({url:x.url,thumb:x.thumb}));
+    const h2=hist(); const g=groupKey(h2.find(x=>x.id===id));
+    h2.filter(x=>groupKey(x)===g).forEach(x=>x.storePics=pics); saveHist(h2);
+    return pics;
+  }
+  async function pumpThumbs(){
+    while(thumbBusy<2 && thumbQ.length){
+      const id=thumbQ.shift(); thumbBusy++;
+      (async()=>{
+        try{
+          const pics=await storePicsFor(id);
+          for(const p of pics){
+            try{ const r=await fetchT(proxied(p.thumb||p.url),{},15000); if(!r.ok) continue; const b=await r.blob(); if(!b.type.startsWith('image/')) continue;
+              const thumb=await shrink(b,300,.72); const h=hist(); const g=groupKey(h.find(x=>x.id===id));
+              h.filter(x=>groupKey(x)===g && !x.thumb).forEach(x=>x.thumb=thumb); saveHist(h); break; }catch(_){}
+          }
+        }catch(_){}
+        finally{
+          const h=hist(); const it=h.find(x=>x.id===id); if(it){ it.thumbTried=true; saveHist(h); }
+          thumbBusy--; if(!$('histView').classList.contains('hidden')) drawHistSoft(); pumpThumbs();
+        }
+      })();
+    }
+  }
+  let softT=null; function drawHistSoft(){ clearTimeout(softT); softT=setTimeout(()=>{ if(!document.querySelector('.sheet:not(.hidden)')) drawHist(); },600); }
+
+  /* ---------- quick post screen ---------- */
+  async function savePhotos(pics){
+    let n=0;
+    for(const [i,p] of pics.slice(0,4).entries()){
+      for(const u of [p.url,p.thumb]){
+        try{ const r=await fetchT(proxied(u),{},20000); if(!r.ok) continue; const b=await r.blob(); if(!b.type.startsWith('image/')) continue;
+          const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`listing-photo-${i+1}.${(b.type.split('/')[1]||'jpg').replace('jpeg','jpg')}`;
+          document.body.appendChild(a); a.click(); a.remove(); n++; await new Promise(r=>setTimeout(r,500)); break; }catch(_){}
+      }
+    }
+    return n;
+  }
+  function openQuick(id){
+    const it=hist().find(x=>x.id===id); if(!it) return;
+    const desc=shortDesc(it.fbDesc||it.result?.fb_description||'');
+    const ebayOk = it.ebDesc && !/^Local pickup only/.test(it.ebDesc);
+    const st=stageOf(it);
+    $('itemPanel').innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b style="font-size:17px">${st==='notlisted'?'Ready to post':st==='listed'?'Listed '+ago(it.listedAt):'Buyer lined up'}</b>
+        <button class="copy" id="qClose">✕</button>
+      </div>
+      <div class="qpics" id="qPics">${it.thumb?`<img src="${it.thumb}" alt="">`:''}<span class="small" id="qPicMsg" style="align-self:center">Finding store photos…</span></div>
+      <div class="qmini" style="margin-top:0">
+        <button id="qSave">⬇️ Save photos to phone</button>
+        <button id="qMyPic">📷 Add my photo</button>
+      </div>
+      <div class="qrow"><span class="small">Title</span><span class="v" id="qTitle">${esc(it.fbTitle||it.title)}</span><button class="copy" data-q="title">Copy</button></div>
+      <div class="qrow"><span class="small">Price</span><span class="v">$${esc(it.price)}</span><button class="copy" data-q="price">Copy</button></div>
+      <div class="qdesc" id="qDesc">${esc(desc)}</div>
+      <div style="text-align:right"><button class="copy" data-q="desc" style="margin-top:6px">Copy description</button></div>
+      <button class="post fb" id="qPostFb" style="margin-top:10px">📘 Post it on Facebook</button>
+      ${ebayOk?'<button class="post eb" id="qPostEb" style="margin-top:8px">🛒 Post it on eBay</button>':''}
+      <p class="small" style="text-align:center;margin:6px 0 0">Post it copies the description, opens the app, and moves this to <b>Listed</b>.</p>
+      <div class="qmini">
+        ${st==='notlisted'?'<button id="qMarkListed">✅ Already posted</button>':''}
+        ${st==='listed'?'<button id="qPending">🤝 Buyer lined up</button>':''}
+        ${st==='pending'?'<button id="qBack">↩︎ Fell through</button>':''}
+        <button id="qSold">💰 Sold</button>
+        <button id="qMore">✏️ More</button>
+      </div>`;
+    $('itemSheet').classList.remove('hidden');
+    const close=()=>$('itemSheet').classList.add('hidden');
+    $('qClose').onclick=close;
+    const vals={title:it.fbTitle||it.title, price:String(it.price), desc};
+    $('itemPanel').querySelectorAll('[data-q]').forEach(b=>b.onclick=async()=>{ if(await copyText(vals[b.dataset.q])){ const o=b.textContent; b.textContent='Copied ✓'; b.classList.add('done'); setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1400);} });
+    const setStage=(fn,msg,to)=>{ const h=hist(); const x=h.find(y=>y.id===id); fn(x); saveHist(h); if(to){stage=to;stageChosen=true;} close(); refresh(); if(msg) toast(msg); };
+    const posted=(site)=>setStage(x=>{ if(!x.posted.includes(site)) x.posted.push(site); if(!x.listedAt) x.listedAt=Date.now(); }, null, 'listed');
+    $('qPostFb').onclick=async()=>{ await copyText(desc); posted('fb'); toast('Description copied ✓ Moved to Listed'); setTimeout(()=>window.open('https://www.facebook.com/marketplace/create/item','_blank'),300); };
+    if($('qPostEb')) $('qPostEb').onclick=async()=>{
+      if(ebayAuth()){ close(); reopenItem(id); setTimeout(()=>{ $('siteTabs').querySelector('[data-s=ebay]').click(); $('ebPostApi').click(); },300); return; }
+      await copyText(it.ebDesc); posted('ebay'); toast('eBay description copied ✓ Moved to Listed');
+      setTimeout(()=>window.open('https://www.ebay.com/sl/prelist/suggest?keyword='+encodeURIComponent(it.ebTitle||it.title),'_blank'),300);
+    };
+    if($('qMarkListed')) $('qMarkListed').onclick=()=>setStage(x=>{x.listedAt=Date.now()},'Moved to Listed ✓','listed');
+    if($('qPending')) $('qPending').onclick=()=>setStage(x=>{x.status='pending';x.pendingAt=Date.now()},'Moved to Pending ✓','pending');
+    if($('qBack')) $('qBack').onclick=()=>setStage(x=>{x.status='open';delete x.pendingAt},'Back to Listed','listed');
+    $('qSold').onclick=()=>openItem(id);
+    $('qMore').onclick=()=>openItem(id);
+    $('qMyPic').onclick=()=>pickItemPhoto(id,false);
+    let pics=[];
+    const drawPics=()=>{ const box=$('qPics'); if(!box) return;
+      box.innerHTML=(it.thumb&&!pics.length?`<img src="${it.thumb}" alt="">`:'')+pics.map(p=>`<img src="${esc(p.thumb)}" data-full="${esc(p.url)}" referrerpolicy="no-referrer" alt="">`).join('')
+        +(pics.length?'':`<span class="small" style="align-self:center">No store photos found. <a href="https://www.lowes.com/search?searchTerm=${encodeURIComponent((it.result?.search_query||it.title).replace(/\s*\(#\d+\)/,''))}" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Open Lowe's ›</a></span>`);
+      box.querySelectorAll('img[data-full]').forEach(im=>im.onerror=()=>{ if(!im.dataset.p){im.dataset.p=1; im.src=proxied(im.src);} else im.remove(); });
+    };
+    storePicsFor(id).then(p=>{ pics=p; drawPics(); }).catch(()=>drawPics());
+    $('qSave').onclick=async()=>{ const b=$('qSave'); if(!pics.length){toast('No store photos to save');return}
+      b.disabled=true; b.textContent='Saving…'; const n=await savePhotos(pics); b.disabled=false; b.textContent='⬇️ Save photos to phone';
+      toast(n?`Saved ${n} photo${n>1?'s':''} to your Downloads ✓`:'Could not download those photos'); };
+  }
+  function reopenItem(id){
+    const it=hist().find(x=>x.id===id); if(!it||!it.result) return;
+    result=it.result; current=it.id; photos=it.thumb?[{thumb:it.thumb,full:it.thumb}]:[]; drawThumbs();
+    showView('sell'); showResult(false);
+    $('fbTitle').value=it.fbTitle; $('fbDesc').value=it.fbDesc; $('ebTitle').value=it.ebTitle; $('ebDesc').value=it.ebDesc; $('ebSpecs').value=it.ebSpecs; ebLen();
+    $('paidInput').value = it.cost==null?'':it.cost; setPrice(it.price,true);
+  }
 
   /* ---------- profit ---------- */
   const confirmDel = ()=>confirm('Delete this item for good?');
