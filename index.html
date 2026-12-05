@@ -127,11 +127,17 @@
       <div id="extras" class="hidden">
         <label class="lbl">What shape is it in?</label>
         <div class="chips" id="condChips">
-          <button class="chip" data-v="New (unopened)">New</button>
-          <button class="chip" data-v="Like new">Like new</button>
-          <button class="chip on" data-v="Good, used">Good</button>
-          <button class="chip" data-v="Fair, shows wear">Fair</button>
+          <button class="chip" data-v="New, factory sealed">New sealed</button>
+          <button class="chip" data-v="New, open box (unused)">Open box</button>
+          <button class="chip on" data-v="Used, good condition">Used – good</button>
+          <button class="chip" data-v="Used, fair – shows wear">Used – fair</button>
           <button class="chip" data-v="For parts / not working">Broken</button>
+        </div>
+        <label class="lbl">How many do you have?</label>
+        <div class="row" style="align-items:center;max-width:220px">
+          <button class="copy qtybtn" data-f="" id="qtyMinus" style="flex:0 0 48px;font-size:22px;padding:6px">−</button>
+          <input type="number" id="qtyInput" value="1" min="1" inputmode="numeric" style="text-align:center;font-weight:700">
+          <button class="copy qtybtn" data-f="" id="qtyPlus" style="flex:0 0 48px;font-size:22px;padding:6px">+</button>
         </div>
         <label class="lbl">Anything else? (optional)</label>
         <input type="text" id="notes" placeholder="e.g. comes with charger, small scratch on side">
@@ -403,7 +409,7 @@
   };
 
   let photos = [];          // {full:dataURL, thumb:dataURL}
-  let condition = 'Good, used';
+  let condition = 'Used, good condition';
   let result = null;        // AI result
   let current = null;       // history item id
   let site = 'fb';
@@ -730,23 +736,70 @@ Return ONLY JSON with these keys:
     $('testBtn').disabled=false;
   };
   $('cancelBtn').onclick = ()=>{ if(cancelCtl) cancelCtl.abort('cancel'); };
+  $('qtyMinus').onclick=()=>{ $('qtyInput').value=Math.max(1,(+$('qtyInput').value||1)-1); };
+  $('qtyPlus').onclick=()=>{ $('qtyInput').value=(+$('qtyInput').value||1)+1; };
+
+  async function aiCall(body, ms=25000){
+    const r=await fetchT('/.netlify/functions/listing-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},ms);
+    const j=await r.json().catch(()=>({error:'The listing helper had a problem ('+r.status+').'}));
+    if(j.error) throw new Error(j.error); return j;
+  }
+  function buildListing(a, pr, cond, qty){
+    const retail = pr?.retail_price || a.retail_guess || 0;
+    const fair = Math.round(pr?.price_fair || a.price_fair || 0), quick=Math.round(pr?.price_quick || a.price_quick || fair*0.85), high=Math.round(pr?.price_high || a.price_high || fair*1.2);
+    const head = `${/^new/i.test(cond)?'Brand new':'Used'} ${a.item_name} — ${cond.toLowerCase()}.`;
+    const L=[head]; if(a.model) L.push('Model: '+a.model);
+    const sec=(icon,name,arr)=>{ if(arr?.length) L.push('', icon+' '+name, ...arr.map(x=>'• '+x)); };
+    sec('📏','SIZE',a.dims); sec('📦','WHAT\'S INCLUDED',a.included); sec('⭐','FEATURES',a.features); sec('🔎','CONDITION',a.condition_notes);
+    const fbBody=L.join('\n');
+    const extra=[]; if(retail) extra.push(`💲 ${pr?.store?pr.store+' price':'Retails for about'}: ${money(retail)} — yours for ${money(fair)}.`); if(qty>1) extra.push(`📦 I have ${qty} available.`);
+    const foot=LS.get('lg_foot',DEFAULT_FOOT);
+    const fbDesc=fbBody+(extra.length?'\n\n'+extra.join('\n'):'')+(foot?'\n\n'+foot:'');
+    const ebDesc=a.shippable? fbBody+`\n\nCondition: ${cond}.\n\nShips fast and packed well.` : 'Local pickup only – best sold on Facebook Marketplace.';
+    const specs={...(a.item_specifics||{})}; if(a.model) specs.Model=a.model; Object.keys(specs).forEach(k=>{ if(!specs[k]) delete specs[k]; });
+    return {
+      item_name:a.item_name, confidence:'high', price_fair:fair, price_quick:quick, price_high:high,
+      price_reason: retail ? `New price is about ${money(retail)}${pr?.store?' at '+pr.store:''}.${pr?.used_low&&pr?.used_high?` Used/open-box ones go for ${money(pr.used_low)}–${money(pr.used_high)}.`:''}` : 'Estimated from similar items.',
+      check_this: a.model?'':'Add the model number from the label if you can see it.',
+      search_query:a.search_query||a.item_name, fb_title:a.fb_title||a.item_name, fb_description:fbDesc,
+      ebay_title:(a.ebay_title||a.item_name).slice(0,80), ebay_description:ebDesc, ebay_category:'', item_specifics:specs,
+      retail: retail?{retail_price:retail,store:pr?.store||'',note:pr?.note||'',sources:pr?.sources||[]}:null,
+      shippable:!!a.shippable, est_weight_lbs:a.est_weight_lbs, est_box_in:a.est_box_in
+    };
+  }
+
   $('goBtn').onclick = async ()=>{
     if(!photos.length) return;
+    const key=LS.get('lg_key',''); if(!key){ openSetup(true); toast('Add your free Google key first'); return; }
     $('errBox').classList.add('hidden');
     $('step2').classList.add('hidden'); $('step3').classList.add('hidden'); $('stockCard').classList.add('hidden');
     $('loading').classList.remove('hidden'); $('goBtn').disabled=true;
-    let i=0; $('loadMsg').textContent=msgs[0];
-    const t0=Date.now(); $('loadTime').textContent='This usually takes 10–20 seconds.';
-    const iv=setInterval(()=>{i=Math.min(i+1,msgs.length-1);$('loadMsg').textContent=msgs[i];
-      const sec=Math.round((Date.now()-t0)/1000); if(sec>20) $('loadTime').textContent=`Still working… ${sec}s (still going while the AI is working)`;},2600);
+    const t0=Date.now(); const tick=setInterval(()=>{ $('loadTime').textContent=`${Math.round((Date.now()-t0)/1000)}s`; },1000);
+    const qty=Math.max(1,parseInt($('qtyInput').value)||1);
+    const pv=$('paidInput').value.trim(); const cost= pv===''?null:(+pv||0);
+    let models=[]; try{ models=await pickModels(key); }catch(_){}
     try{
-      result = await callGemini();
-      showResult(true);
-      $('step2').scrollIntoView({behavior:'smooth',block:'start'});
+      $('loadMsg').textContent='Reading your photos…'; setStatus('Step 1 of 2');
+      const a=await aiCall({step:'identify',key,models,condition,qty,notes:$('notes').value.trim(),images:photos.slice(0,4).map(p=>p.full)});
+      $('loadMsg').textContent='Checking prices online…'; setStatus('Step 2 of 2 · '+a.item_name);
+      let pr=null; try{ pr=await aiCall({step:'price',key,models,item:a.item_name,model:a.model,condition},20000); }catch(e){ console.log('price check skipped',e.message); }
+      const R=buildListing(a,pr,condition,qty);
+      const base='imp-ai'+Date.now(); const h=hist(); const thumb=photos[0]?.thumb||'';
+      for(let i=qty;i>=1;i--){
+        h.unshift({id:`${base}-${i}`,date:Date.now(),thumb,result:R,posted:[],status:'open',title:R.fb_title+(qty>1?` (#${i})`:''),
+          price:R.price_fair,cost,fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,
+          ebSpecs:Object.entries(R.item_specifics).map(([k,v])=>`${k}: ${v}`).join('\n'),
+          ebayPkg:R.est_box_in?{lbs:R.est_weight_lbs,l:R.est_box_in[0],w:R.est_box_in[1],h:R.est_box_in[2]}:undefined});
+      }
+      saveHist(h);
+      photos=[]; drawThumbs(); $('notes').value=''; $('paidInput').value=''; $('qtyInput').value=1;
+      stage='notlisted'; stageChosen=true; showView('hist');
+      openQuick(`${base}-1`);
+      toast(pr?'Listing ready ✓':'Listing ready ✓ (price is an estimate)');
     }catch(e){
-      $('errBox').textContent = '😕 '+e.message; $('errBox').classList.remove('hidden');
+      $('errBox').textContent='😕 '+e.message; $('errBox').classList.remove('hidden');
     }finally{
-      clearInterval(iv); $('loading').classList.add('hidden'); $('goBtn').disabled=false;
+      clearInterval(tick); $('loading').classList.add('hidden'); $('goBtn').disabled=false; setStatus('');
     }
   };
 
@@ -873,7 +926,7 @@ Reply with ONLY JSON:
       ta.remove();return ok;
     }
   }
-  document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+  document.querySelectorAll('.copy[data-f]:not(.qtybtn)').forEach(b=>b.onclick=async()=>{
     if(await copyText($(b.dataset.f).value)){
       b.textContent='Copied ✓';b.classList.add('done');
       setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1500);
@@ -1198,6 +1251,7 @@ Reply with ONLY JSON:
       </div>
       <div class="qrow"><span class="small">Title</span><span class="v" id="qTitle">${esc(it.fbTitle||it.title)}</span><button class="copy" data-q="title">Copy</button></div>
       <div class="qrow"><span class="small">Price</span><span class="v">$${esc(it.price)}</span><button class="copy" data-q="price">Copy</button></div>
+      ${it.result?.price_reason?`<p class="small" style="margin:4px 2px 0">💡 ${esc(it.result.price_reason)}</p>`:''}
       <div class="qdesc" id="qDesc">${esc(desc)}</div>
       <div style="text-align:right"><button class="copy" data-q="desc" style="margin-top:6px">Copy description</button></div>
       <button class="post fb" id="qPostFb" style="margin-top:10px">📘 Post it on Facebook</button>
