@@ -1,0 +1,65 @@
+{
+ "name": "Moen faucets",
+ "version": 1,
+ "items": [
+  {
+   "key": "moen-caldwell-1",
+   "title": "Moen Caldwell Chrome Bathroom Faucet \u2013 NEW (#1)",
+   "cost": 6.21,
+   "price": 20,
+   "result": {
+    "item_name": "Moen Caldwell Chrome 2-Handle Widespread Bathroom Faucet with Drain",
+    "price_fair": 40,
+    "price_quick": 30,
+    "price_high": 50,
+    "price_reason": "Lowe's regular price is about $77. You sold the first one for $20 \u2013 $30\u2013$40 is a fair ask for the second.",
+    "check_this": "",
+    "search_query": "Moen Caldwell chrome 2-handle widespread bathroom faucet",
+    "fb_title": "Moen Caldwell Chrome Bathroom Faucet \u2013 NEW",
+    "fb_description": "Brand new Moen Caldwell 2-Handle Widespread Bathroom Faucet in Chrome \u2014 never installed.\n\n\ud83d\udccf SIZE\n\u2022 Widespread \u2013 fits 3-hole sinks with 8\" spacing\n\n\u2b50 FEATURES\n\u2022 Classic curved spout with 2 lever handles\n\u2022 Polished chrome finish\n\u2022 Drain assembly included\n\u2022 Moen quality \u2013 one of the most trusted faucet brands\n\n\ud83d\udcb2 Lowe's price: about $77 \u2014 yours for $40.\n\n\u2705 Available if listed \u00b7 \ud83d\udcb5 Cash/Venmo/Zelle/Cash App \u00b7 \ud83e\udd1d Offers welcome \u00b7 \ud83d\ude9a Pickup in Loveland or delivery for a fee",
+    "ebay_title": "Moen Caldwell Chrome 2-Handle Widespread Bathroom Sink Faucet with Drain NEW",
+    "ebay_description": "Brand new Moen Caldwell 2-Handle Widespread Bathroom Faucet in Chrome \u2014 never installed.\n\n\ud83d\udccf SIZE\n\u2022 Widespread \u2013 fits 3-hole sinks with 8\" spacing\n\n\u2b50 FEATURES\n\u2022 Classic curved spout with 2 lever handles\n\u2022 Polished chrome finish\n\u2022 Drain assembly included\n\u2022 Moen quality \u2013 one of the most trusted faucet brands\n\nCondition: New.\n\nShips fast and packed well.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Brand": "Moen",
+     "Collection": "Caldwell",
+     "Type": "Widespread Bathroom Faucet",
+     "Finish": "Chrome",
+     "Handles": "2",
+     "Drain Included": "Yes"
+    }
+   },
+   "status": "sold",
+   "soldFor": 20,
+   "soldDate": "2026-12-10T10:30:00-07:00"
+  },
+  {
+   "key": "moen-caldwell-2",
+   "title": "Moen Caldwell Chrome Bathroom Faucet \u2013 NEW (#2)",
+   "cost": 6.21,
+   "price": 40,
+   "result": {
+    "item_name": "Moen Caldwell Chrome 2-Handle Widespread Bathroom Faucet with Drain",
+    "price_fair": 40,
+    "price_quick": 30,
+    "price_high": 50,
+    "price_reason": "Lowe's regular price is about $77. You sold the first one for $20 \u2013 $30\u2013$40 is a fair ask for the second.",
+    "check_this": "",
+    "search_query": "Moen Caldwell chrome 2-handle widespread bathroom faucet",
+    "fb_title": "Moen Caldwell Chrome Bathroom Faucet \u2013 NEW",
+    "fb_description": "Brand new Moen Caldwell 2-Handle Widespread Bathroom Faucet in Chrome \u2014 never installed.\n\n\ud83d\udccf SIZE\n\u2022 Widespread \u2013 fits 3-hole sinks with 8\" spacing\n\n\u2b50 FEATURES\n\u2022 Classic curved spout with 2 lever handles\n\u2022 Polished chrome finish\n\u2022 Drain assembly included\n\u2022 Moen quality \u2013 one of the most trusted faucet brands\n\n\ud83d\udcb2 Lowe's price: about $77 \u2014 yours for $40.\n\n\u2705 Available if listed \u00b7 \ud83d\udcb5 Cash/Venmo/Zelle/Cash App \u00b7 \ud83e\udd1d Offers welcome \u00b7 \ud83d\ude9a Pickup in Loveland or delivery for a fee",
+    "ebay_title": "Moen Caldwell Chrome 2-Handle Widespread Bathroom Sink Faucet with Drain NEW",
+    "ebay_description": "Brand new Moen Caldwell 2-Handle Widespread Bathroom Faucet in Chrome \u2014 never installed.\n\n\ud83d\udccf SIZE\n\u2022 Widespread \u2013 fits 3-hole sinks with 8\" spacing\n\n\u2b50 FEATURES\n\u2022 Classic curved spout with 2 lever handles\n\u2022 Polished chrome finish\n\u2022 Drain assembly included\n\u2022 Moen quality \u2013 one of the most trusted faucet brands\n\nCondition: New.\n\nShips fast and packed well.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Brand": "Moen",
+     "Collection": "Caldwell",
+     "Type": "Widespread Bathroom Faucet",
+     "Finish": "Chrome",
+     "Handles": "2",
+     "Drain Included": "Yes"
+    }
+   }
+  }
+ ]
+}
