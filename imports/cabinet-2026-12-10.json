@@ -1,0 +1,33 @@
+{
+ "name": "Denver cabinet",
+ "version": 1,
+ "items": [
+  {
+   "key": "denver-cabinet-1",
+   "title": "Diamond NOW Denver 30\" Base Cabinet \u2013 Hickory",
+   "cost": 11.59,
+   "price": 90,
+   "result": {
+    "item_name": "Diamond NOW Denver 30\" Base Cabinet \u2013 Natural Stained Hickory",
+    "price_fair": 90,
+    "price_quick": 75,
+    "price_high": 110,
+    "price_reason": "Sold for $90.",
+    "search_query": "Diamond NOW Denver 30 base cabinet hickory",
+    "fb_title": "Diamond NOW Denver 30\" Base Cabinet \u2013 Hickory",
+    "fb_description": "Diamond NOW Denver 30\" base cabinet \u2014 30\" W x 35\" H x 23.75\" D, natural stained hickory.",
+    "ebay_title": "Diamond NOW Denver 30 in Base Cabinet Hickory",
+    "ebay_description": "Local pickup only \u2013 best sold on Facebook Marketplace.",
+    "ebay_category": "",
+    "item_specifics": {
+     "Brand": "Diamond NOW",
+     "Collection": "Denver",
+     "Width": "30 in"
+    }
+   },
+   "status": "sold",
+   "soldFor": 90,
+   "soldDate": "2026-12-10T10:30:00-07:00"
+  }
+ ]
+}

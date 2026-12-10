@@ -1570,10 +1570,12 @@ Reply with ONLY JSON:
           continue;
         }
         h.unshift({id,date:Date.now(),thumb:'',result:R,posted:[],status:'open',title:it.title,price:it.price,cost:it.cost,
-          fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,ebSpecs:specs(R),importVersion:data.version||1});
+          fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,ebSpecs:specs(R),importVersion:data.version||1,
+          ...(it.status==='sold'?{status:'sold',soldFor:it.soldFor,soldDate:Date.parse(it.soldDate)||Date.now(),listedAt:Date.parse(it.soldDate)||Date.now(),posted:['fb']}:{})});
         added++;
       }
       saveHist(h); showView('hist');
+      if(data.items.every(i=>i.status==='sold')){ stage='sold'; stageChosen=true; drawHist(); }
       toast(added?`Added ${added} items from ${data.name} ✓`:updated?`Updated ${updated} listings with more detail ✓`:'Those items are already up to date');
     }catch(e){ toast('Could not load that list'); }
   }
