@@ -60,6 +60,29 @@ Return ONLY JSON:
  "price_fair": number, "price_quick": number, "price_high": number (fair local resale prices for this condition, realistic, based on what similar items SELL for used/open-box)
 }`;
 
+const SCREEN = (p) => `You are an expert reseller's assistant. Read the screenshot(s) carefully — every line of text, price, quantity and discount.
+Figure out what kind of screen it is:
+- "order": a store order/receipt (e.g. Lowe's or Home Depot "Order Details") listing items the seller BOUGHT
+- "product": a store product page (price, specs, dimensions)
+- "item_photo": a photo of the actual item or its box
+- "sale": a Facebook Marketplace / eBay / payment screen showing something the seller SOLD
+For EVERY separate item on the screen return one entry. Rules:
+- qty = the quantity shown (default 1). The same item listed twice = add the quantities together.
+- unit_paid = price paid for ONE unit (total ÷ qty if only a total is shown). null if not shown.
+- retail_each = the store's regular price for ONE unit. On order screens: (paid total + discount total) ÷ qty. On product pages: the "was" price or current price. null if unknown.
+- sold_price = only for "sale" screens: what ONE unit sold for.
+Return ONLY JSON:
+{"kind":"order|product|item_photo|sale","store":"store name or empty",
+ "items":[{"item_name":"full name with brand and size","brand":"","model":"exact model # only if shown",
+   "qty":1,"unit_paid":null,"retail_each":null,"sold_price":null,
+   "dims":["measurements ONLY if shown or certain for this exact model"],"features":["3-4 short selling points"],"included":[],
+   "fb_title":"under 60 chars, add '– NEW' if new","ebay_title":"max 80 chars keyword title","search_query":"",
+   "shippable":true,"est_weight_lbs":0,"est_box_in":[0,0,0],
+   "item_specifics":{"Brand":"","Type":"","Color":""},
+   "price_fair":0,"price_quick":0,"price_high":0}]}
+Price_fair/quick/high = realistic local resale prices for a NEW item (usually 40–60% of retail for clearance appliances/fixtures, more for small popular items).
+Seller note: "${p.notes || 'none'}".`;
+
 const PRICE = (p) => `Search the web for current prices of: "${p.item}"${p.model ? ' (model ' + p.model + ')' : ''}.
 1) The current NEW price at Lowe's, Home Depot, Walmart, Amazon, Best Buy or the brand.
 2) What it sells for used / open-box (eBay sold listings, Facebook Marketplace).
@@ -79,6 +102,11 @@ export default async (req) => {
     if (p.step === 'identify') {
       const parts = [{ text: IDENTIFY(p) }, ...(p.images || []).slice(0, 4).map(d => ({ inline_data: { mime_type: 'image/jpeg', data: d.replace(/^data:[^,]+,/, '') } }))];
       const r = await gemini(key, models, { contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json' } }, 9000);
+      return out({ ...parse(r.text), aiModel: r.model });
+    }
+    if (p.step === 'screenshot') {
+      const parts = [{ text: SCREEN(p) }, ...(p.images || []).slice(0, 4).map(d => ({ inline_data: { mime_type: 'image/jpeg', data: d.replace(/^data:[^,]+,/, '') } }))];
+      const r = await gemini(key, models, { contents: [{ role: 'user', parts }], generationConfig: { responseMimeType: 'application/json' } }, 9500);
       return out({ ...parse(r.text), aiModel: r.model });
     }
     if (p.step === 'price') {

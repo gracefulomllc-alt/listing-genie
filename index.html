@@ -118,6 +118,8 @@
         <button class="big" id="camBtn">📷 Camera</button>
         <button class="big ghost" id="libBtn">🖼️ Photos</button>
       </div>
+      <button class="big" id="shotBtn" style="margin-top:10px;background:linear-gradient(135deg,#0f9d58,#12a150)">📸 Screenshot (order, product page, sale)</button>
+      <input type="file" id="shotInput" accept="image/*" multiple class="hidden">
       <input type="file" id="camInput" accept="image/*" capture="environment" class="hidden">
       <input type="file" id="libInput" accept="image/*" multiple class="hidden">
       <input type="file" id="itemPhotoInput" accept="image/*" class="hidden">
@@ -319,6 +321,8 @@
     <p class="small">Your key stays only on this phone. <span id="keyPeek"></span></p>
     <label class="lbl">Your selling info (added to every Facebook listing)</label>
     <textarea id="footInput" style="min-height:110px"></textarea>
+    <label class="lbl">Sales tax % added to what you paid</label>
+    <input type="number" id="taxInput" inputmode="decimal" placeholder="6.95">
     <label class="lbl">Your city (helps local pricing)</label>
     <input type="text" id="cityInput" placeholder="e.g. Loveland, CO">
     <div style="height:14px"></div>
@@ -426,6 +430,7 @@
     const kk=LS.get('lg_key',''); $('keyPeek').textContent = kk ? `Saved key: ${kk.slice(0,4)}…${kk.slice(-4)} (${kk.length} characters)` : '';
     $('cityInput').value = LS.get('lg_city','');
     $('footInput').value = LS.get('lg_foot', DEFAULT_FOOT);
+    $('taxInput').value = LS.get('lg_tax', 6.95);
     $('closeSetup').classList.toggle('hidden', !!first);
     const m = LS.get('lg_model',null);
     $('modelInfo').classList.toggle('hidden',!m);
@@ -438,7 +443,7 @@
     const k = cleanKey($('keyInput').value);
     if(!k){toast('Paste your key first');return}
     if(k!==LS.get('lg_key','')) LS.set('lg_model',null);
-    LS.set('lg_key',k); LS.set('lg_city',$('cityInput').value.trim()); LS.set('lg_foot',$('footInput').value.trim());
+    LS.set('lg_key',k); LS.set('lg_city',$('cityInput').value.trim()); LS.set('lg_foot',$('footInput').value.trim()); LS.set('lg_tax', $('taxInput').value===''?6.95:+$('taxInput').value);
     $('setup').classList.add('hidden'); toast('Saved! 🎉');
   };
   if(!LS.get('lg_key','')) openSetup(true);
@@ -802,6 +807,144 @@ Return ONLY JSON with these keys:
       clearInterval(tick); $('loading').classList.add('hidden'); $('goBtn').disabled=false; setStatus('');
     }
   };
+
+  /* ---------- screenshot → items (orders, product pages, photos, sale screens) ---------- */
+  const taxRate = ()=>{ const v=parseFloat(LS.get('lg_tax',6.95)); return isNaN(v)?0:v/100; };
+  $('shotBtn').onclick=()=>$('shotInput').click();
+  $('shotInput').onchange=async e=>{
+    const files=[...e.target.files].slice(0,4); e.target.value=''; if(!files.length) return;
+    const key=LS.get('lg_key',''); if(!key){ openSetup(true); toast('Add your free Google key first'); return; }
+    $('errBox').classList.add('hidden'); $('loading').classList.remove('hidden');
+    $('loadMsg').textContent='Reading your screenshot…'; setStatus('');
+    const t0=Date.now(); const tick=setInterval(()=>{ $('loadTime').textContent=`${Math.round((Date.now()-t0)/1000)}s`; },1000);
+    try{
+      const imgs=[]; for(const f of files) imgs.push(await shrink(f,1600,.85));
+      let models=[]; try{ models=await pickModels(key); }catch(_){}
+      const r=await aiCall({step:'screenshot',key,models,images:imgs});
+      if(!r.items?.length) throw new Error("I couldn't find any items in that screenshot. Try a clearer one.");
+      openReview(r, imgs[0]);
+    }catch(err){ $('errBox').textContent='😕 '+err.message; $('errBox').classList.remove('hidden'); }
+    finally{ clearInterval(tick); $('loading').classList.add('hidden'); }
+  };
+
+  const words = t=>String(t||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2);
+  function bestMatch(name, pool){
+    const w=new Set(words(name)); let best=null, score=0;
+    pool.forEach(x=>{ const s=words(x.title).filter(t=>w.has(t)).length; if(s>score){score=s;best=x;} });
+    return score>=2?best:null;
+  }
+
+  function openReview(r, shotImg){
+    const kind=r.kind||'order';
+    const unsoldGroups={}; hist().filter(x=>x.status!=='sold').forEach(x=>{ const g=groupKey(x); if(!unsoldGroups[g]) unsoldGroups[g]=x; });
+    const pool=Object.values(unsoldGroups);
+    const S=r.items.map(a=>{
+      const m = kind==='sale'? bestMatch(a.item_name,pool) : null;
+      return { a, keep:true, qty:Math.max(1,a.qty||1), paid:a.unit_paid, cond: kind==='item_photo'?'Used, good condition':'New, factory sealed',
+        sold: kind==='sale'?'all':'none', soldQty:1, soldPrice:a.sold_price||'', match: m?groupKey(m):(kind==='sale'?'':null) };
+    });
+    const condOpts=[['New, factory sealed','New'],['New, open box (unused)','Open box'],['Used, good condition','Used'],['Used, fair – shows wear','Fair']];
+    const draw=()=>{
+      $('itemPanel').innerHTML=`
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b style="font-size:18px">📸 ${{order:'Order',product:'Product page',item_photo:'Item photo',sale:'Sale'}[kind]||'Screenshot'}${r.store?' · '+esc(r.store):''}</b>
+          <button class="copy" id="rvClose">✕</button></div>
+        <p class="small" style="margin:4px 0 8px">Found ${S.length} item${S.length>1?'s':''}. Tap to adjust, then add.</p>
+        ${S.map((s,i)=>`<div class="card" style="box-shadow:none;border:2px solid ${s.keep?'var(--line)':'#f3d2d6'};padding:12px;margin-bottom:10px;${s.keep?'':'opacity:.5'}">
+          <div style="display:flex;gap:8px;align-items:flex-start"><b style="flex:1;font-size:15px">${esc(s.a.item_name)}</b>
+            <button class="copy" data-rm="${i}" style="padding:4px 9px">${s.keep?'✕':'↩︎'}</button></div>
+          ${s.keep?`
+          <div class="row" style="margin-top:8px;gap:8px;align-items:center">
+            <div class="small" style="flex:0 0 auto">Qty</div>
+            <button class="copy qtybtn" data-dq="${i}" data-d="-1" style="flex:0 0 36px;padding:4px">−</button>
+            <b style="flex:0 0 22px;text-align:center">${s.qty}</b>
+            <button class="copy qtybtn" data-dq="${i}" data-d="1" style="flex:0 0 36px;padding:4px">+</button>
+            <div class="small" style="flex:0 0 auto;margin-left:6px">Paid $</div>
+            <input type="number" inputmode="decimal" data-paid="${i}" value="${s.paid??''}" placeholder="each" style="padding:8px;min-width:0">
+          </div>
+          <div class="small" style="margin-top:4px">${s.paid!=null&&s.paid!==''?`With tax: ${money2((+s.paid)*(1+taxRate()))} each`:''}${s.a.retail_each?` · Store price ${money2(s.a.retail_each)}`:''}</div>
+          ${kind==='sale'?`<label class="lbl" style="margin-top:8px">Which of my items sold?</label>
+            <select data-match="${i}" style="width:100%;padding:10px;border:2px solid var(--line);border-radius:12px;font-size:15px">
+              <option value="">➕ Not in the app – add it as sold</option>
+              ${pool.map(x=>`<option value="${esc(groupKey(x))}" ${s.match===groupKey(x)?'selected':''}>${esc(x.title.replace(/\s*\(#\d+\)$/,''))}</option>`).join('')}
+            </select>`:`
+          <div class="chips" style="margin:8px 0 0">${condOpts.map(([v,l])=>`<button class="chip ${s.cond===v?'on':''}" data-cond="${i}" data-v="${v}" style="padding:6px 11px;font-size:13px">${l}</button>`).join('')}</div>`}
+          <div class="chips" style="margin:8px 0 0">
+            ${[['none','Not sold'],['all',s.qty>1?'All sold':'Sold'],...(s.qty>1?[['some','Some sold']]:[])].map(([v,l])=>`<button class="chip ${s.sold===v?'on':''}" data-sold="${i}" data-v="${v}" style="padding:6px 11px;font-size:13px">${l}</button>`).join('')}
+          </div>
+          ${s.sold!=='none'?`<div class="row" style="margin-top:8px;gap:8px;align-items:center">
+            ${s.sold==='some'?`<div class="small" style="flex:0 0 auto">How many</div><input type="number" inputmode="numeric" data-sq="${i}" value="${s.soldQty}" min="1" max="${s.qty}" style="padding:8px;flex:0 0 60px">`:''}
+            <div class="small" style="flex:0 0 auto">Sold for $</div><input type="number" inputmode="decimal" data-sp="${i}" value="${s.soldPrice}" placeholder="each" style="padding:8px;min-width:0">
+          </div>`:''}`:''}
+        </div>`).join('')}
+        <button class="big" id="rvGo">✅ Add to my items</button>`;
+      const P=$('itemPanel');
+      $('rvClose').onclick=()=>$('itemSheet').classList.add('hidden');
+      P.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ S[+b.dataset.rm].keep=!S[+b.dataset.rm].keep; draw(); });
+      P.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{ const s=S[+b.dataset.dq]; s.qty=Math.max(1,s.qty+(+b.dataset.d)); if(s.qty===1&&s.sold==='some') s.sold='all'; s.soldQty=Math.min(s.soldQty,s.qty); draw(); });
+      P.querySelectorAll('[data-cond]').forEach(b=>b.onclick=()=>{ S[+b.dataset.cond].cond=b.dataset.v; draw(); });
+      P.querySelectorAll('[data-sold]').forEach(b=>b.onclick=()=>{ S[+b.dataset.sold].sold=b.dataset.v; draw(); });
+      P.querySelectorAll('[data-paid]').forEach(el=>el.onchange=()=>{ S[+el.dataset.paid].paid=el.value===''?null:+el.value; draw(); });
+      P.querySelectorAll('[data-sp]').forEach(el=>el.oninput=()=>{ S[+el.dataset.sp].soldPrice=el.value; });
+      P.querySelectorAll('[data-sq]').forEach(el=>el.oninput=()=>{ S[+el.dataset.sq].soldQty=Math.max(1,Math.min(S[+el.dataset.sq].qty,+el.value||1)); });
+      P.querySelectorAll('[data-match]').forEach(el=>el.onchange=()=>{ S[+el.dataset.match].match=el.value; });
+      $('rvGo').onclick=()=>applyReview(S,r,kind,shotImg);
+    };
+    $('itemSheet').classList.remove('hidden'); draw();
+  }
+  const money2 = n=>'$'+(Math.round((+n||0)*100)/100).toFixed(2).replace(/\.00$/,'');
+
+  function applyReview(S,r,kind,shotImg){
+    const steps=[]; const h=hist(); let added=0, soldN=0, soldMoney=0, profit=0;
+    const now=Date.now();
+    S.filter(s=>s.keep).forEach((s,k)=>{
+      const nSold = s.sold==='all'? s.qty : s.sold==='some'? Math.min(s.soldQty,s.qty) : 0;
+      const sp = s.soldPrice===''? null : +s.soldPrice;
+      if(nSold && !(sp>=0)){ steps.push(`⚠️ ${s.a.item_name}: no sold price entered, so it was added as not sold.`); }
+      const sellN = (sp>=0)? nSold : 0;
+      // sale screen matched to an item already in the app
+      if(kind==='sale' && s.match){
+        const open=h.filter(x=>groupKey(x)===s.match && x.status!=='sold').slice(0,sellN||1);
+        open.forEach(x=>{ x.status='sold'; x.soldFor=sp||0; x.soldDate=now; x.listedAt=x.listedAt||now; const pr=profitOf(x); if(pr) profit+=pr.profit; });
+        soldN+=open.length; soldMoney+=(sp||0)*open.length;
+        const pr=open[0]?profitOf(open[0]):null;
+        steps.push(`💰 Marked ${open.length} × ${open[0]?.title.replace(/\s*\(#\d+\)$/,'')||s.a.item_name} sold for ${money2(sp)}${open.length>1?' each':''}${pr?` — ${signed(pr.profit)} profit${open.length>1?' each':''}`:''}.`);
+        return;
+      }
+      const cost = s.paid==null? null : Math.round(s.paid*(1+taxRate())*100)/100;
+      const R = buildListing(s.a, s.a.retail_each?{retail_price:s.a.retail_each,store:r.store||''}:null, s.cond, s.qty - sellN);
+      const base=`imp-shot${now}-${k}`;
+      for(let i=s.qty;i>=1;i--){
+        const sold = i<=sellN;
+        h.unshift({id:`${base}-${i}`,date:now,thumb:kind==='item_photo'?'':'',result:R,posted:sold?['fb']:[],status:sold?'sold':'open',
+          ...(sold?{soldFor:sp,soldDate:now,listedAt:now}:{}),
+          title:R.fb_title+(s.qty>1?` (#${i})`:''),price:R.price_fair,cost,fbTitle:R.fb_title,fbDesc:R.fb_description,ebTitle:R.ebay_title,ebDesc:R.ebay_description,
+          ebSpecs:Object.entries(R.item_specifics).map(([kk,v])=>`${kk}: ${v}`).join('\n'),
+          ebayPkg:R.est_box_in?.[0]?{lbs:R.est_weight_lbs,l:R.est_box_in[0],w:R.est_box_in[1],h:R.est_box_in[2]}:undefined});
+      }
+      added+=s.qty;
+      const left=s.qty-sellN;
+      let line=`➕ Added ${s.qty>1?s.qty+' × ':''}${R.fb_title}`;
+      if(cost!=null) line+=` — paid ${money2(cost)}${s.qty>1?' each':''} with tax`;
+      if(s.a.retail_each) line+=`, store price ${money2(s.a.retail_each)}`;
+      steps.push(line+'.');
+      if(sellN){ const p1=cost!=null? sp-cost : null; soldN+=sellN; soldMoney+=sp*sellN; if(p1!=null) profit+=p1*sellN;
+        steps.push(`💰 ${sellN} marked sold for ${money2(sp)}${sellN>1?' each':''}${p1!=null?` — ${signed(p1)} profit${sellN>1?' each':''}`:''}.`); }
+      if(left) steps.push(`📝 ${left} ready to post at ${money(R.price_fair)}${left>1?' each':''} (quick sale ${money(R.price_quick)}). It's in Not listed.`);
+    });
+    saveHist(h);
+    if(added||soldN){
+      const tail=[]; if(soldN) tail.push(`Sold today: ${money2(soldMoney)}${profit?` · ${signed(profit)} profit`:''}`);
+      $('itemPanel').innerHTML=`
+        <h2 style="margin:0 0 6px">✅ Done — here's what I did</h2>
+        <ol style="padding-left:20px;margin:8px 0">${steps.map(t=>`<li style="margin-bottom:8px">${esc(t)}</li>`).join('')}</ol>
+        ${tail.length?`<p style="font-weight:700;color:var(--good)">${esc(tail.join(''))}</p>`:''}
+        <p class="small">Next: open each item in <b>Not listed</b> and tap <b>Post it</b>. Store photos load on their own.</p>
+        <div class="row"><button class="big" id="dnNot">📝 Not listed</button>${soldN?'<button class="big ghost" id="dnSold">💰 Sold</button>':''}</div>`;
+      const go=st=>{ $('itemSheet').classList.add('hidden'); stage=st; stageChosen=true; showView('hist'); };
+      $('dnNot').onclick=()=>go('notlisted'); if($('dnSold')) $('dnSold').onclick=()=>go('sold');
+    } else { $('itemSheet').classList.add('hidden'); toast('Nothing added'); }
+  }
 
   const money = n => '$'+Math.round(Number(n)||0).toLocaleString();
   let chosenPrice = 0;
